@@ -12,7 +12,7 @@ PAIR=[[('g1','g2'),('nw2','au3'),('st2','na1')],[('fm3','un1'),('fm3','tr1'),('f
 async def main(f):
   async with async_playwright() as p:
     b=await p.chromium.launch(); pg=await b.new_page(viewport=dict(width=1280,height=800)); url='file://'+f
-    await pg.goto(url); await pg.click('[data-a=new]'); await pg.click('[data-a=ok]'); base=await pg.evaluate("JSON.parse(localStorage.getItem('no-source-v1'))")
+    await pg.goto(url); await pg.click('[data-a=new]'); await pg.click('[data-a=tear]'); base=await pg.evaluate("JSON.parse(localStorage.getItem('no-source-v1'))")
     async def load(ci,pins,x):
       d=json.loads(json.dumps(base)); d['ci']=ci
       ev=await pg.evaluate(f"[CASES[{ci}].ev.map(e=>[e.id,Object.keys(e.touch)]),CASES[{ci}].sents.map(s=>s.id),CASES[{ci}].interp]")
@@ -38,7 +38,7 @@ async def main(f):
           if '반려로 치지' in h: soft+=1
           else: ret+=1
           log.append(m); order=[k for k,_ in m]
-          if await pg.query_selector('dialog [data-a=retry]'): boxes+=1; await pg.click('[data-a=retry]'); await pg.click('[data-a=ok]'); await pg.click('[data-v="rep:"]:visible') 
+          if await pg.query_selector('dialog [data-a=retry]'): boxes+=1; await pg.click('[data-a=retry]'); await pg.click('[data-a=tear]'); await pg.click('[data-v="rep:"]:visible') 
           else: await pg.click('[data-a=ok]')
           for k in order[:fix]:
             t[k]=a[k]

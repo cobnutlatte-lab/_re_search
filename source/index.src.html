@@ -58,7 +58,7 @@ nav .out{font-weight:700;margin-right:8px}nav span{margin-left:auto;font-size:14
 .tray{height:min(46vh,380px);padding:10px;transition:background .5s;border-radius:6px}.tray img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(5px 14px 10px #1c3a3d80);transition:filter .5s}.tray.dark{background:#15262a}.tray.dark img{filter:brightness(.5) saturate(.7)}
 .back{margin-bottom:10px}
 .ln{display:flex;gap:10px;border-top:1px solid #0002;padding:9px 4px;min-height:44px;line-height:1.6;align-items:start;cursor:pointer}
-.ln:hover{background:#0000000d}.ln>span{flex:1}.pb{flex:none;font:500 13px "IBM Plex Sans KR",sans-serif;color:var(--teal);border:1px solid currentColor;border-radius:3px;padding:1px 9px;min-height:30px;background:none;margin:-2px 0}
+.ln:hover{background:#0000000d}.ln>span{flex:1}.pb{flex:none;font:500 13px "IBM Plex Sans KR",sans-serif;color:var(--teal);border:1px solid currentColor;border-radius:3px;padding:1px 10px;min-height:36px;background:none;margin:-4px 0}
 .ln.on>span{background:linear-gradient(#0000 62%,#f3d86d 0)}.ln.on .pb{background:var(--teal);color:#fff}.ln.odd>span{font-family:var(--ser);color:#7e1d16}
 .w{border:0;border-bottom:2px dotted var(--teal);background:#1b6a7018;padding:0 1px;font:inherit;line-height:1.3;color:inherit;cursor:pointer}.w:hover{background:#1b6a7040}em.w{font-style:normal;border-bottom:1px solid #0004;background:none;cursor:inherit}
 .cond{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.lab{font-weight:700;margin-top:14px}
@@ -88,8 +88,8 @@ nav .out{font-weight:700;margin-right:8px}nav span{margin-left:auto;font-size:14
 .scr{max-width:860px;margin:auto;border:14px solid #1b2325;border-bottom-width:26px;border-radius:14px 14px 6px 6px;box-shadow:0 14px 26px #1c3a3d80}
 .srch{background:var(--paper);padding:20px 24px 26px;min-height:min(66vh,560px)}.srch h2{font:700 25px/1.3 var(--ser)}.srch .sub{color:var(--teal);font-size:14px;margin-bottom:10px}
 .srch form{display:flex;gap:8px}.srch input{flex:1;height:48px;border:2px solid var(--teal);border-radius:24px;padding:0 20px;background:#fff}
-.wds{margin:14px 0 18px;border:1px solid #d6dfde;background:#f6faf9;padding:9px 12px}.wds p{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;min-height:32px}.wds p button{border:0;background:none;text-decoration:underline;text-underline-offset:3px;min-height:36px;color:var(--teal)}.wds .mt2{color:var(--sub)}.wds .chips{margin:5px 0;max-height:132px;overflow-y:auto}.wds .chips span{color:var(--sub);font-size:14px}.wds summary{cursor:pointer;min-height:36px;padding:6px 0;font-size:14px;color:var(--sub)}.chips button[aria-pressed=true]{background:var(--teal)!important;color:#fff;border-color:var(--teal)}.chips .miss{border-style:dashed;border-color:#7a8d8f}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.chips button{border:1px solid var(--line);background:var(--pale);border-radius:18px;padding:4px 13px;min-height:36px;font-size:14px}.chips button:hover{background:#cfe3e1}
+.wds{margin:14px 0 18px;border:1px solid #d6dfde;background:#f6faf9;padding:9px 12px}.wds p{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;min-height:32px}.wds p button{border:0;background:none;text-decoration:underline;text-underline-offset:3px;min-height:36px;color:var(--teal)}.wds .mt2{color:var(--sub)}.wds .chips{margin:5px 0;max-height:190px;overflow-y:auto}.wds .chips span{color:var(--sub);font-size:14px}.wds summary{cursor:pointer;min-height:36px;padding:6px 0;font-size:14px;color:var(--sub)}.chips button[aria-pressed=true]{background:var(--teal)!important;color:#fff;border-color:var(--teal)}.chips .miss{border-style:dashed;border-color:#7a8d8f}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.chips button{border:1px solid var(--line);background:var(--pale);border-radius:18px;padding:4px 14px;min-height:40px;font-size:14px}.chips button:hover{background:#cfe3e1}
 .res{display:block;width:100%;text-align:left;border:0;background:none;border-top:1px solid #d6dfde;padding:13px 4px}.res:hover{background:var(--pale)}.res b{display:block;color:#14588c;font-size:18px}.res small{color:var(--teal);font-size:14px}.res.seen b{color:#6b4a86}
 </style></head><body>
 <div id="app"></div>
@@ -108,8 +108,8 @@ nav .out{font-weight:700;margin-right:8px}nav span{margin-left:auto;font-size:14
 .pin img{float:right;width:46px;height:46px;object-fit:contain;margin:0 -3px 2px 5px}
 .pin.web{border-top:7px solid var(--teal);padding-top:20px;font-family:"IBM Plex Sans KR",sans-serif}.pin.np{background:#dedbd0;font-family:var(--ser)}
 .pin.x{background:linear-gradient(170deg,#ffe98a,#f7d95c);font:20px/1.12 var(--hand);color:#8f1c14}.pin.x b{color:#8f1c14;font:700 15px var(--ser)}.pin.memo{background:#f3f1e6 repeating-linear-gradient(#0000 0 22px,#8fb0c055 22px 23px);font:20px/23px var(--hand);color:#1d3a66}.pin.memo b{font:13px/1.4 var(--typ)}
-#thr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}#thr path{fill:none;stroke:#b5201a;stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(1px 4px 2px #2a180a99)}#thr .new{stroke-dasharray:1;animation:th .55s ease-out}@keyframes th{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-#thr image{filter:drop-shadow(-2px 5px 2px #2a180a99)}
+#pns{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}#thr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}#thr path{fill:none;stroke:#b5201a;stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(1px 4px 2px #2a180a99)}#thr .new{stroke-dasharray:1;animation:th .55s ease-out}@keyframes th{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#pns image{filter:drop-shadow(-2px 5px 2px #2a180a99)}
 /* 감정서 */
 .pa{background:var(--paper);padding:18px 18px 18px;min-height:100%;display:flex;flex-direction:column}
 .pa h2{font:700 27px/1.2 var(--ser);text-align:center;letter-spacing:.35em;margin-right:-.35em}
@@ -117,7 +117,7 @@ nav .out{font-weight:700;margin-right:8px}nav span{margin-left:auto;font-size:14
 .sn{border-bottom:1px solid #cdd8d7;padding:13px 0}
 .sn p{font:18px/1.6 var(--ser)}.sn .tx{background:linear-gradient(var(--ink),var(--ink)) 0 55%/0 2px no-repeat;transition:background-size .5s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .sn.cut .tx{background-size:100% 2px;color:#6b7b7d}
-.sn select{font:700 17px var(--ser);border:0;border-bottom:2px dashed var(--teal);background:#e6f1f0;padding:3px 4px;max-width:100%;min-height:36px}
+.sn select{font:700 17px var(--ser);border:0;border-bottom:2px dashed var(--teal);background:#e6f1f0;padding:3px 4px;max-width:100%;min-height:44px}.nb{white-space:nowrap}#rep .acts{position:sticky;bottom:0;z-index:2;background:var(--paper);padding:12px 0;box-shadow:0 -10px 10px -4px var(--paper)}
 .row{display:flex;gap:8px;margin-top:8px}
 .slot{flex:1;border:1px dashed var(--red);background:#fff6f4;color:var(--red);padding:7px 10px;min-height:44px;text-align:left;font-size:14px;line-height:1.4;border-radius:2px}
 .slot:hover{background:#fde9e5}.slot.f{border:1px solid var(--teal);background:#e6f1f0;color:#114b50}
@@ -148,7 +148,7 @@ dialog::backdrop{background:#0a2225b8}
 .mote{position:fixed;top:-12px;width:7px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff;opacity:.9;pointer-events:none;z-index:8;animation:mo linear forwards}@keyframes mo{to{transform:translate(70px,105vh) rotate(300deg);opacity:.2}}
 .calm .mote{display:none}.calm.flick #app,.calm .ty span,.calm .stamp{animation:none;opacity:1}
 /* 검색으로 여는 사이트 */
-.scr .bar{background:#c9d3d4;padding:6px 8px 7px;font-size:14px}.tb1{display:inline-block;background:#f2f5f5;border-radius:7px 7px 0 0;padding:4px 16px;max-width:100%}.bar p{display:flex;gap:6px;align-items:center;background:#f2f5f5;padding:3px 6px}.bar p>span{flex:1;background:#fff;border:1px solid #aab8ba;border-radius:14px;padding:4px 14px;color:#33474a}.bar button{border:0;background:none;width:44px;min-height:36px;font-size:19px}
+.scr .bar{background:#c9d3d4;padding:6px 8px 7px;font-size:14px}.tb1{display:inline-block;background:#f2f5f5;border-radius:7px 7px 0 0;padding:4px 16px;max-width:100%}.bar p{display:flex;gap:6px;align-items:center;background:#f2f5f5;padding:3px 6px}.bar p>span{flex:1;background:#fff;border:1px solid #aab8ba;border-radius:14px;padding:4px 14px;color:#33474a}.bar button{border:0;background:none;width:44px;min-height:44px;font-size:19px}
 .site{min-height:min(60vh,500px);background:#fff;color:#1c2324;font-size:16px;line-height:1.65;container-type:inline-size}.site h2{font-size:23px;line-height:1.35;margin:10px 0}.site p{margin:8px 0}.site small{font-size:14px}.site table{border-collapse:collapse;margin:10px 0}.site th,.site td{border:1px solid #b9c3c5;padding:6px 11px;text-align:left}.site .ln{border-color:#0001}.site img{max-width:100%}.site figure{margin:12px 0;max-width:330px}.site figure img{max-height:210px}.site figcaption{font-size:14px;color:#55676a}
 .sm{display:flex;flex-wrap:wrap}.sm span{padding:9px 16px}.by{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:#55676a}.site .hd b{font-size:24px}.site .ft{font-size:14px;text-align:center;padding:14px;margin:0}.site .ls{margin-top:18px;border-top:1px solid #d4dcdd;padding-top:10px;font-size:15px;color:#55676a}.site .ls p{margin:3px 0}
 .s-old{background:#5f7f6b repeating-linear-gradient(45deg,#0000 0 8px,#ffffff10 8px 16px);padding:14px;font-family:Gulim,Dotum,"Nanum Gothic Coding",sans-serif}.s-old .hd{display:flex;align-items:center;gap:14px;background:linear-gradient(#fff9d8,#f1dc93);border:3px outset #e8d9a0;padding:8px 18px}.s-old .hd img{height:76px}.s-old .hd b{display:block;font:700 34px/1.1 var(--ser);color:#7a1d14;text-shadow:2px 2px 0 #fff}.s-old .col{display:grid;grid-template-columns:142px minmax(0,1fr);gap:8px;margin-top:8px}.s-old .mn{background:#e9f0dc;border:2px outset #cfdcbd;padding:8px;text-align:center}.s-old .mn button{display:block;width:100%;min-height:40px;margin-bottom:5px;border:2px outset #f3e6b4;background:#fbf1c6;color:#23407a;text-decoration:underline;font-weight:700}.s-old .mn button[aria-current=true]{border-style:inset;background:#fff;color:#7a1d14}.s-old .mn p{font-size:14px}.s-old .mn p b{background:#111;color:#7dff6a;padding:2px 6px;font-family:monospace;letter-spacing:.05em}.s-old .ct{background:#fffef6;border:2px inset #ddd;padding:12px 18px;min-height:330px}.s-old h3{color:#7a1d14;border-bottom:2px dotted #c9a94e;padding-bottom:5px;font-size:20px}.s-old .pic{text-align:center}.s-old .pic img{width:300px;border:6px ridge #d9c27a}.s-old small{display:block;color:#5a5a4a}.s-old .new{background:#ffe9e3;border:1px dashed #c8372d;padding:7px 10px}.s-old .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;text-align:center}.s-old .gal img{height:120px;object-fit:contain}.s-old .ft{color:#fff;margin:6px 0 0;padding:6px}
@@ -170,7 +170,7 @@ dialog::backdrop{background:#0a2225b8}
 .last .fin{max-width:600px;color:#e6efed;font:18px/1.85 var(--ser)}.fin>p,.fin>div{opacity:0;animation:up2 1.1s ease-out forwards;margin-bottom:13px}@keyframes up2{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.fin h2{font-size:34px;margin:22px 0 12px}.fin dl{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font:15px/1.7 "IBM Plex Sans KR",sans-serif;margin:0 0 20px}.fin dt{color:#a4bab8}.fin dd{margin:0}.fin .b{color:#14282b;margin:0 8px 8px 0}.fin .b.p{color:#fff;border-color:#7fa3a3}
 .calm .fin>p,.calm .fin>div{animation:none;opacity:1}
 @media(max-width:979px){main{grid-template-columns:minmax(0,1fr)}nav{grid-area:1/1}nav button{padding:0 9px}nav .rtab{display:block}nav span{display:none}
-#bw,#rep{grid-area:2/1;margin:10px}#rep{display:none}.showrep #rep{display:block}.showrep #bw{display:none}#focus{animation:none}.pin{width:47%}}
+#bw,#rep{grid-area:2/1;margin:10px}#thr{z-index:0}.pin{z-index:1}#rep{display:none}.showrep #rep{display:block}.showrep #bw{display:none}#focus{animation:none}.pin{width:47%}}
 @media(max-width:620px){nav{padding:0 2px}nav button{font-size:15px;padding:0 7px}nav .out{margin-right:0}
 .evs{flex-wrap:wrap;gap:14px 12px;height:auto}.evs .bag{flex:0 1 44%;height:230px}.bag i{height:15px}.bag .art{padding:8px}.evs .tag{margin:0 6px;font-size:15px}
 .pps{display:grid;grid-template-columns:1fr 1fr;gap:14px;height:auto;padding:34px 16px 20px}.pps .pp{margin:0;height:150px;width:100%;font-size:16px}
@@ -319,7 +319,7 @@ function vEv(e) {
 /* 변하지 않는 감각끼리 어긋날 때: 두 사람으로 나누기 */
 function vSplit(e) {
   const p = e.split, k = K(), all = Object.values(e.touch).map(t => t.s).reduce((a, b) => a.filter(s => b.includes(s))), fix = { [p.a[1][0]]: 'a', [p.b[1][0]]: 'b' };
-  return `<div class="two"><p class="lab">누구의 감각인지 나누기</p><p class="note">${k.split ? p.done : '조건을 바꿔도 남는 감각끼리 어긋난다. 한 사람의 것이 아니다. 자료에서 두 사람을 찾아 나눠 보자.'}</p>
+  return `<div class="two"><p class="lab">누구의 감각인지 나누기</p><p class="note">${k.split ? p.done : '조건을 바꿔도 남는데 서로 안 맞는 감각이 있다. 자료에서 두 사람을 찾아 나눠 보자.'}</p>
     ${all.map(s => { const w = fix[s] || k.who[s]; return `<div class="wr"><span>${s}</span>${['a', 'b'].map(q => `<button class="b" data-a="who" data-v="${q}|${s}" aria-pressed="${w === q}" ${fix[s] || k.split ? 'disabled' : ''}>${p[q][0]}</button>`).join('')}</div>`; }).join('')}
     ${k.split ? '' : `<button class="b p" data-a="divide" aria-disabled="${!all.every(s => fix[s] || k.who[s])}">이렇게 나눈다</button>`}</div>`;
 }
@@ -354,7 +354,7 @@ function vWeb(d) {
   if (d) return vSite(d);
   const q = K().qd, r = q == null ? [] : find(q), n = (q || '').replace(/\s/g, '');
   const none = /선오/.test(n) ? '검색 결과 1건. 볼 수 있는 권한이 없습니다. 마지막 열람: 2019년 10월 31일 14:30' : /호준/.test(n) ? '검색 결과가 없습니다. 이 검색어는 이미 13번 검색했습니다.' : `"${esc(q)}"에 대한 결과가 없습니다. 단어 두 개를 함께 넣거나, 떠오르는 다른 말로 바꿔 보세요.`;
-  return `<div class="scr"><div class="bar"><span class="tb1">찾음</span><p><span>search</span></p></div><div class="srch"><form><input id="q" value="${esc(K().q)}" aria-label="검색어" placeholder="검색어를 입력하세요" autocomplete="off"><button class="b p">검색</button></form>
+  return `<div class="scr"><div class="bar"><span class="tb1">찾음</span><p><span>chatum/home</span></p></div><div class="srch"><form><input id="q" value="${esc(K().q)}" aria-label="검색어" placeholder="검색어를 입력하세요" autocomplete="off"><button class="b p">검색</button></form>
     ${vWords()}
     ${q == null ? '<p style="color:var(--sub)">증거물과 자료에서 점선이 그어진 단어를 누르면 여기에 적힙니다. 직접 떠올린 말을 입력해도 됩니다.</p>' : r.length ? r.map(p => `<button class="res ${K().read.includes(p.id) ? 'seen' : ''}" data-a="open" data-v="web:${p.id}"><small>${p.site}</small><b>${p.title}</b>${p.snip}</button>`).join('') : `<p>${none}</p>`}</div></div>`;
 }
@@ -370,8 +370,8 @@ function arrange(cards, n) {
 }
 function board(cards, sel, pos, n) {
   const at = arrange(cards, n);
-  let h = 200; const html = cards.map((c, i) => { const [x, y] = cardPos(c.id, at[c.id], pos, n); h = Math.max(h, y + 176); return `<button class="pin ${c.k || ''} ${sel.includes(c.id) ? 'sel' : ''}" data-card="${c.id}" aria-pressed="${sel.includes(c.id)}" style="left:${x}%;top:${y}px">${c.img || ''}<b>${c.from}</b>${c.t}</button>`; }).join('');
-  return `<div id="board" style="height:${h}px">${html}<svg id="thr" aria-hidden="true"></svg></div>`;
+  let h = 200; const html = cards.map((c, i) => { const [x, y] = cardPos(c.id, at[c.id], pos, n); h = Math.max(h, y + 176); return `<button class="pin ${c.k || ''} ${sel.includes(c.id) ? 'sel' : ''}" data-card="${c.id}" data-at="${at[c.id]}" aria-pressed="${sel.includes(c.id)}" style="left:${x}%;top:${y}px">${c.img || ''}<b>${c.from}</b>${c.t}</button>`; }).join('');
+  return `<div id="board" style="height:${h}px">${html}<svg id="thr" aria-hidden="true"></svg><svg id="pns" aria-hidden="true"></svg></div>`;
 }
 // 빨간 실: 어긋나는 두 장을 잇고, 모순 쪽지가 있으면 쪽지를 거쳐 간다
 let fresh1 = null;
@@ -379,10 +379,19 @@ function links() {
   const k = K(), has = q => k.pins.includes(q); k.link ||= {};
   return k.x.map(x => { const p = C().pairs.find(p => p.id === x), l = k.link[x]?.every(has) ? k.link[x] : [p.a.find(has), p.b.find(has)]; return [l[0], x, l[1]].filter(Boolean); });
 }
+// 쪽지 길이에 맞춰 줄 간격을 벌린다. 직접 옮긴 카드는 건드리지 않는다
+function settle(bd) {
+  if (dg) return; const n = innerWidth < 980 ? 2 : 4, rows = [];
+  for (const e of bd.querySelectorAll('[data-card]')) (rows[Math.floor(e.dataset.at / n)] ||= []).push(e);
+  let y = 14, end = 0;
+  for (const r of rows) { if (!r) continue; const free = r.filter(e => !K().pos[e.dataset.card]); for (const e of free) e.style.top = y + 'px'; if (free.length) y += Math.max(n === 4 ? 172 : 0, Math.max(...free.map(e => e.offsetHeight)) + 24); }
+  for (const e of bd.querySelectorAll('[data-card]')) end = Math.max(end, e.offsetTop + e.offsetHeight + 24); bd.style.height = end + 'px';
+}
 function threads() {
-  const s = $('#thr'); if (!s) return; const at = id => { const e = $(`[data-card=${id}]`); return e && [e.offsetLeft + e.offsetWidth / 2, e.offsetTop + 7]; };
+  const s = $('#thr'); if (!s) return; settle(s.parentNode); const at = id => { const e = $(`[data-card=${id}]`); return e && [e.offsetLeft + e.offsetWidth / 2, e.offsetTop + 7]; };
   const on = new Set(links().flat()); for (const e of document.querySelectorAll('[data-card]')) e.classList.toggle('lk', on.has(e.dataset.card));
-  s.innerHTML = links().map((l, n) => { const P = l.map(at).filter(Boolean); return P.slice(1).map((b, i) => { const a = P[i], g = Math.min(26, Math.hypot(a[0] - b[0], a[1] - b[1]) * .07); return `<path pathLength="1" class="${fresh1 === n ? 'new' : ''}" d="M${a}Q${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2 + g} ${b}"/>`; }).join('') + P.map(p => `<image href="${IMG.ball}" x="${p[0] - 30}" y="${p[1] - 30}" width="31" height="31"/>`).join(''); }).join(''); fresh1 = null;
+  s.innerHTML = links().map((l, n) => { const P = l.map(at).filter(Boolean); return P.slice(1).map((b, i) => { const a = P[i], g = Math.min(26, Math.hypot(a[0] - b[0], a[1] - b[1]) * .07); return `<path pathLength="1" class="${fresh1 === n ? 'new' : ''}" d="M${a}Q${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2 + g} ${b}"/>`; }).join(''); }).join('');
+  $('#pns').innerHTML = links().map(l => { const P = l.map(at).filter(Boolean); return P.map(p => `<image href="${IMG.ball}" x="${p[0] - 30}" y="${p[1] - 30}" width="31" height="31"/>`).join(''); }).join(''); fresh1 = null;
 }
 function vBoard() {
   const ids = [...K().pins, ...K().x], s = K().sel;
@@ -396,7 +405,7 @@ function vRep() {
   ${c.sents.filter(s => k.sents.includes(s.id)).map(s => {
     const cut = k.cut[s.id], src = k.src[s.id] && clue(k.src[s.id]), ty = typing?.includes(s.id), [a, b] = s.t.split('{}');
     const sel = b == null ? '' : `<select id="blank" aria-label="해석" ${cut ? 'disabled' : ''}>${k.interp.map(o => `<option ${o === k.blank ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
-    let tx = a + sel + (b || ''); if (ty) { tx = chars(a, off) + sel + chars(b || '', off + a.length); off += s.t.length + 8; }
+    const pt = (b || '').match(/^\S*/)[0], rest = (b || '').slice(pt.length); let tx = a + (sel ? `<span class="nb">${sel}${pt}</span>${rest}` : ''); if (ty) { tx = chars(a, off) + (sel ? `<span class="nb">${sel}${chars(pt, off + a.length)}</span>` + chars(rest, off + a.length + pt.length) : ''); off += s.t.length + 8; }
     return `<div class="sn ${cut ? 'cut' : ''}"><p class="${ty ? 'ty' : ''}"><span class="tx" style="opacity:1;animation:none">${tx}</span></p>
       <div class="row">${cut ? '<span style="flex:1"></span>' : `<button class="slot ${src ? 'f' : ''}" data-a="src" data-v="${s.id}">${src ? '출처: ' + src.from + '. ' + src.t : '[출처 없음] 눌러서 붙이기'}</button>`}<button class="del" data-a="cut" data-v="${s.id}">${cut ? '되살리기' : '지우기'}</button></div>
       ${c.pre?.[s.id] && c.pre[s.id] === k.src[s.id] && !cut ? '<p class="apr">2016년 결재본에 붙어 있던 출처</p>' : ''}${k.moon[s.id] ? `<p class="moon">${k.moon[s.id]}</p>` : ''}</div>`; }).join('') || '<p class="empty">아직 한 줄도 쓰지 않았다.<br>증거물을 꺼내 만져 보자.</p>'}
@@ -409,7 +418,7 @@ function render() {
   document.body.classList.toggle('calm', S.calm);
   if (S.scene === 'title') {
     const sv = load();
-    app.innerHTML = `<div class="ti"><div><h1>출처 없음</h1><div style="margin-top:18px"><span class="slot">[출처 없음] 눌러서 붙이기</span></div><div style="height:26px"></div>
+    app.innerHTML = `<div class="ti"><div><h1>출처 없음</h1><div style="height:26px"></div>
       ${sv ? '<button class="b p" data-a="cont">이어하기</button><button class="b" data-a="new">처음부터</button>' : '<button class="b p" data-a="new">봉투 뜯기</button>'}
       ${location.hash === '#dev' ? `<details class="jp"><summary>테스트용: 사건 골라서 시작</summary><p>지금 저장된 진행은 지워집니다.</p>${CASES.map((c, i) => `<button class="b" data-a="jump" data-v="${i}">${i + 1}. ${c.title}</button>`).join('')}</details>` : ''}
       <small>사건 여섯 건과 두 개의 엔딩${ends().length ? ` (본 엔딩 ${ends().length}/2)` : ''}. 소리가 납니다. 죽음과 사이비 종교를 다루며 직접적인 묘사는 없습니다. 등장하는 인물, 단체, 사건은 모두 허구이며 실제 단체와 관계가 없습니다. <button class="lk2" data-a="cred">음악과 사진 출처</button></small></div></div>`; return;
@@ -502,7 +511,7 @@ const A = {
   cut(v) { const k = K(); k.cut[v] = !k.cut[v]; delete k.moon[v]; typing = null; snd('cut'); render(); if (k.cut[v] && C().sents.find(s => s.id === v).k === 'occult') toast('본 적 없는 것으로 한다.'); },
   hint() { const k = K(), s = C().sents.find(s => k.sents.includes(s.id) && (k.moon[s.id] || (s.k === 'mine' || s.k === 'occult' ? !k.cut[s.id] : s.k === 'choice' ? !k.cut[s.id] && !k.src[s.id] : !k.src[s.id] || !s.need.includes(k.src[s.id]) || s.t.includes('{}') && k.blank !== C().interp.answer)));
     const w = C().ev.find(e => Object.keys(e.touch).some(c => !(k.touched[e.id] || []).includes(c)));
-    modal(`<p class="q">${s ? (s.hintPre && k.src[s.id] === C().pre[s.id] ? s.hintPre : s.hint) : C().ev.some(e => e.split && e.split.gives.some(g => !k.sents.includes(g)) && k.touched[e.id]?.length === 3) ? '코트에 남은 감각이 서로 어긋난다. 한 사람의 것이 아니라면.' : w ? `${w.name}. 아직 다 만져 보지 않았다.` : '이 정도면 물어봐도 대답할 수 있다.'}</p><button class="b p" data-a="ok">닫기</button>`); },
+    modal(`<p class="q">${s ? (s.hintPre && k.src[s.id] === C().pre[s.id] ? s.hintPre : s.hint) : C().ev.some(e => e.split && e.split.gives.some(g => !k.sents.includes(g)) && k.touched[e.id]?.length === 3) ? '코트에 남은 감각이 서로 안 맞는다. 둘이 입은 걸까.' : w ? `${w.name}. 아직 다 만져 보지 않았다.` : '이 정도면 물어봐도 대답할 수 있다.'}</p><button class="b p" data-a="ok">닫기</button>`); },
   send() { if (K().sents.length < C().sents.length) { toast(C().ev.some(e => e.split) && !K().split ? '아직 써지지 않은 문장이 있다. 증거물을 모두 만지고, 코트의 감각을 두 사람으로 나눠 보자.' : '아직 써지지 않은 문장이 있다. 증거물을 조건별로 모두 만져 보자.'); return; } typing = null; submit(); },
   odd: askOdd,
   excuse(v) { S.excuses.push([C().odd.q, C().odd.opts[v]]); startCase(S.ci + 1); },
