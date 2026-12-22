@@ -30,7 +30,7 @@ nav .out{font-weight:700;margin-right:8px}nav span{margin-left:auto;font-size:14
 .hot{position:absolute;border:0;background:none;padding:0;border-radius:12px;transition:background .2s;z-index:1}
 .hot:hover,.hot:focus-visible{background:radial-gradient(closest-side,#d9fff838,#d9fff800)}
 .hot span{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%) rotate(-1deg);background:#f4f1e4;color:#14282b;border-radius:1px;padding:2px 9px;font:700 15px/1.45 var(--ser);white-space:nowrap;box-shadow:1px 3px 6px #000a;transition:transform .15s}.hot:hover span{transform:translateX(-50%) rotate(-1deg) translateY(-4px);background:#fff}
-.hot em{font-style:normal;color:var(--red);margin-left:5px;font-size:14px}
+.hot em{font-style:normal;color:var(--red);margin-left:5px;font-size:14px}.hot em.full{color:var(--teal)!important}
 .hot[data-v="board:"] span{left:14%;bottom:3%}.hot[data-a=hint] span{bottom:auto;top:42%}.pt .hot[data-a=opt] span{bottom:-20px}.pt .hot[data-v="ev:"] span{bottom:auto;top:32%;left:44%}.pt .hot[data-a=hint] span{top:62%}
 .mini{position:absolute;overflow:hidden}.mini>div{transform-origin:0 0;position:relative;padding-top:18px}.mini #board{height:100%!important}.mini .pin{cursor:inherit}
 .plate{position:absolute;left:14px;top:12px;z-index:2;color:#e9f1ef;text-shadow:0 1px 6px #000}.plate b{display:block;font:700 23px/1.3 var(--ser)}.plate small{font-size:14px}
@@ -59,7 +59,7 @@ nav .out{font-weight:700;margin-right:8px}nav span{margin-left:auto;font-size:14
 .back{margin-bottom:10px}
 .ln{display:flex;gap:10px;border-top:1px solid #0002;padding:9px 4px;min-height:44px;line-height:1.6;align-items:start;cursor:pointer}
 .ln:hover{background:#0000000d}.ln>span{flex:1}.pb{flex:none;font:500 13px "IBM Plex Sans KR",sans-serif;color:var(--teal);border:1px solid currentColor;border-radius:3px;padding:1px 10px;min-height:36px;background:none;margin:-4px 0}
-.ln.on>span{background:linear-gradient(#0000 62%,#f3d86d 0)}.ln.on .pb{background:var(--teal);color:#fff}.ln.odd>span{font-family:var(--ser);color:#7e1d16}
+.ln.on .hl{background:linear-gradient(#0000 62%,#f3d86d 0);-webkit-box-decoration-break:clone;box-decoration-break:clone}.ln.on .pb{background:var(--teal);color:#fff}.ln.odd>span{font-family:var(--ser);color:#7e1d16}
 .w{border:0;border-bottom:2px dotted var(--teal);background:#1b6a7018;padding:0 1px;font:inherit;line-height:1.3;color:inherit;cursor:pointer}.w:hover{background:#1b6a7040}em.w{font-style:normal;border-bottom:1px solid #0004;background:none;cursor:inherit}
 .cond{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.lab{font-weight:700;margin-top:14px}
 .mx{border-collapse:collapse;width:100%;background:var(--paper);font-size:15px}.mx th,.mx td{border:1px solid var(--line);padding:6px 8px;text-align:center}.mx th:first-child{text-align:left;font-weight:500}.mx thead th{background:#d3e1e0;font-weight:700;font-size:14px}
@@ -74,7 +74,7 @@ nav .out{font-weight:700;margin-right:8px}nav span{margin-left:auto;font-size:14
 .sig{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-top:26px}.sig svg{width:52px;height:64px;transform:rotate(9deg)}.seal{border:3px solid var(--red);color:var(--red);font:700 17px/1.15 var(--ser);width:62px;height:62px;display:grid;place-items:center;text-align:center;opacity:.82;transform:rotate(-4deg);border-radius:3px}
 .cp{position:absolute;right:38px;top:30px;border:3px solid var(--red);color:var(--red);font:700 19px var(--ser);padding:1px 12px;transform:rotate(8deg);opacity:.75}
 .tb{width:100%;border-collapse:collapse}.tb th,.tb td{border:1px solid #2a3234;padding:8px 9px;text-align:left}.tb thead th{background:#e8e6da;text-align:center}.tb tr[data-a]{cursor:pointer}.tb tr[data-a]:hover{background:#0000000c}.tb tr.on{background:#f8e7a4}.tb td:last-child{width:76px;text-align:center}.tb.pen td:not(:last-child){font:23px/1.1 var(--hand);color:#1d2f55}
-.hand{background:#fdfcf6 repeating-linear-gradient(#0000 0 43px,#9fb4bb 43px 44px)}.hand .ln{font:27px/1.3 var(--hand);color:#1c2a4a;padding:12px 0}.rs .ln:last-of-type{font:14px var(--typ);color:#444;margin-top:120px}
+.hand{background:#fdfcf6 repeating-linear-gradient(#0000 0 43px,#9fb4bb 43px 44px)}.hand .ln{font:27px/1.3 var(--hand);color:#1c2a4a;padding:12px 0}.rs .ln:last-of-type{font:14px var(--typ);color:#444;margin-top:60px}
 .fax{background:#f6f6f4;filter:contrast(1.05)}.fax .top{font-size:13px;border-bottom:1px dashed #333;margin:-26px 0 26px;display:flex;justify-content:space-between;gap:10px}
 .ph{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 24px}.ph h2,.ph .mt{grid-column:1/-1}.ph figure{margin:0;background:#fff;padding:9px 9px 26px;box-shadow:1px 4px 10px #0005;transform:rotate(-2deg);align-self:start}.ph img{display:block;width:100%}
 /* 신문과 옛 자료: 구겨진 종이, 검은 사각형, 복사본 소품 */
@@ -83,7 +83,7 @@ nav .out{font-weight:700;margin-right:8px}nav span{margin-left:auto;font-size:14
 .news h2{font:clamp(34px,5vw,54px)/1.08 var(--news);letter-spacing:-.02em;text-align:left;margin:18px 0 16px}
 .news .g{display:grid;grid-template-columns:minmax(0,1fr) 42%;gap:20px 26px}.news .fig{position:relative;min-height:300px;margin-right:-40px}.news .fig i{position:absolute;inset:0 0 12% 24%;background:#0d0d0d}.news .fig img{position:absolute;left:0;bottom:0;width:88%;height:86%;object-fit:contain}
 .news .side{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid #111;padding-top:12px;font-size:14px;line-height:1.6}.news .side b{display:block;font:20px/1.3 var(--news)}
-.doc .w{background:none;border-color:#15191a}.doc .w:hover{background:#0002}.doc .pb{color:#15191a;background:#ffffff80}.doc .on .pb{background:#15191a;color:#fff}.news .ln.on>span{background:linear-gradient(#0000 60%,#b9b5a6 0)}
+.doc .w{background:none;border-color:#15191a}.doc .w:hover{background:#0002}.doc .pb{color:#15191a;background:#ffffff80}.doc .on .pb{background:#15191a;color:#fff}.news .ln.on .hl{background:linear-gradient(#0000 60%,#b9b5a6 0)}
 /* 노트북 */
 .scr{max-width:860px;margin:auto;border:14px solid #1b2325;border-bottom-width:26px;border-radius:14px 14px 6px 6px;box-shadow:0 14px 26px #1c3a3d80}
 .srch{background:var(--paper);padding:20px 24px 26px;min-height:min(66vh,560px)}.srch h2{font:700 25px/1.3 var(--ser)}.srch .sub{color:var(--teal);font-size:14px;margin-bottom:10px}
@@ -114,7 +114,7 @@ nav .out{font-weight:700;margin-right:8px}nav span{margin-left:auto;font-size:14
 .pa{background:var(--paper);padding:18px 18px 18px;min-height:100%;display:flex;flex-direction:column}
 .pa h2{font:700 27px/1.2 var(--ser);text-align:center;letter-spacing:.35em;margin-right:-.35em}
 .pa .sub{font-size:14px;color:var(--sub);border-block:1px solid var(--ink);margin:12px 0 4px;padding:6px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.sn{border-bottom:1px solid #cdd8d7;padding:13px 0}
+.sn{border-bottom:1px solid #cdd8d7;padding:13px 0}.sn .by{display:block;font-size:13px;color:#52666a;margin-bottom:2px}.sn.nw{animation:nw 5s ease-out}@keyframes nw{0%,55%{background:#fff0b3;box-shadow:0 0 0 8px #fff0b3}to{background:#fff0b300;box-shadow:0 0 0 8px #fff0b300}}
 .sn p{font:18px/1.6 var(--ser)}.sn .tx{background:linear-gradient(var(--ink),var(--ink)) 0 55%/0 2px no-repeat;transition:background-size .5s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .sn.cut .tx{background-size:100% 2px;color:#6b7b7d}
 .sn select{font:700 17px var(--ser);border:0;border-bottom:2px dashed var(--teal);background:#e6f1f0;padding:3px 4px;max-width:100%;min-height:44px}.nb{white-space:nowrap}#rep .acts{position:sticky;bottom:0;z-index:2;background:var(--paper);padding:12px 0;box-shadow:0 -10px 10px -4px var(--paper)}
@@ -613,7 +613,7 @@ const CASES = [
     { id: 's3', t: '지하실에서 들은 매미 소리는 그들이 죽은 8월의 것이었다.', k: 'prove', need: ['x_season'], hint: '수첩에는 매미가 울었다고 적었다. 내려간 날짜는 언제였더라.' },
     { id: 's4', t: '체포된 호준은 사라졌고, 돌아온 호준은 대학에 갔다.', k: 'prove', need: ['x_univ'], near: { x_alive: '체포된 애가 대학은 어떻게 가.', ho2: '접속 기록 말고. 입학이랑 체포를 맞춰 봐.' }, hint: '붓 세트는 누구에게 줬지? 그해 10월의 기록과 맞지 않는다.' },
     { id: 's5', t: '호준은 고3에 멈췄고, 내가 따라잡았다.', k: 'prove', need: ['x_age'], hint: '오빠라고 불렀는데 동갑이라고 적었다. 진술과 수첩을 이어 보자.' },
-    { id: 's6', t: '그날 지하실의 시신은 열네 구였다.', k: 'prove', need: ['x_four'], near: { f3: '빼라고 한 건 봤네. 원래 몇이었는지 세어 봐.', f2: '열네 번째가 있다는 건 알겠어. 기록에는 몇이라고 돼 있어?', q3: '부적 말고, 사람이 센 숫자로.' }, hint: '기록에는 열셋. 그날 청구한 물건의 수를 세어 보자.' },
+    { id: 's6', t: '그날 지하실의 시신은 열네 구였다.', k: 'prove', need: ['x_four', 't2'], near: { f3: '빼라고 한 건 봤네. 원래 몇이었는지 세어 봐.', f2: '열네 번째가 있다는 건 알겠어. 기록에는 몇이라고 돼 있어?', q3: '부적 말고, 사람이 센 숫자로.' }, hint: '기록에는 열셋. 그날 청구한 물건의 수를 세어 보자.' },
     { id: 's7', t: '열네 번째 시신과 체포된 사람은 지문이 같았다.', k: 'prove', need: ['f2'], near: { f1: '그건 벽에 묻은 지문이고. 시신 손은?', f3: '왜 뺐는지는 나한테 물어. 지문 결과를 대.', x_two: '네가 본 건 알겠어. 얼굴 말고 확실한 걸로.' }, hint: '누군가 기록에서 빼 달라고 한 줄이 있다.' },
     { id: 's8', t: '호준은 나를 원망하고 있다.', k: 'mine', moon: '걔가 그렇게 말했어? 그것만 빼.', hint: '나를 탓하는 눈은 맨손일 때만 보였다. 오빠가 나를 그렇게 본 적은 없다.' },
   ],
@@ -698,7 +698,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'
 const KEY = 'no-source-v1', app = $('#app'), dlg = $('#dlg');
 const COND = { bare: '맨손', glove: '장갑', dark: '불 끄고' };
 const fresh = () => ({ v: 1, scene: 'title', ci: 0, sound: true, mv: 70, fv: 70, calm: false, excuses: [], choice: null, c: null, end: null, n: 6 });
-const freshCase = (i, old) => ({ tab: 'board', open: null, touched: old?.touched || {}, pins: old?.pins || [], pos: old?.pos || {}, x: old?.x || [], sel: [], words: old?.words || [...CASES[i].startw], read: old?.read || [], q: '', qd: null, interp: old?.interp || [...CASES[i].interp.start], blank: CASES[i].interp.start[0], sents: old?.sents || Object.keys(CASES[i].pre || {}), src: { ...CASES[i].pre }, who: old?.who || {}, split: old?.split || false, cut: {}, moon: {}, ret: 0, ghost: old?.ghost || false });
+const freshCase = (i, old) => ({ tab: 'board', open: null, touched: old?.touched || {}, pins: old?.pins || [], pos: old?.pos || {}, x: old?.x || [], sel: [], words: old?.words || [...CASES[i].startw], read: old?.read || [], q: '', qd: null, interp: old?.interp || [...CASES[i].interp.start], blank: CASES[i].interp.start[0], sents: old?.sents || Object.keys(CASES[i].pre || {}), src: { ...CASES[i].pre }, who: old?.who || {}, split: old?.split || false, done: old?.done || [], miss: old?.miss || [], link: old?.link || {}, sends: old?.sends || 0, cut: {}, moon: {}, ret: 0, ghost: old?.ghost || false });
 let S = fresh(), typing = null, cond = 'bare';
 const C = () => CASES[S.ci], K = () => S.c;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
@@ -794,7 +794,7 @@ function clue(id) {
 }
 // 자료 속 단어를 누르면 검색 단어로 적힌다. 단어 목록은 사건 데이터의 kw
 const W = t => t.replace(new RegExp([...C().kw].sort((a, b) => b.length - a.length).join('|'), 'g'), m => K().words.includes(m) ? `<em class="w">${m}</em>` : `<button class="w" data-a="note" data-v="${m}" aria-label="${m}, 검색 단어로 적기">${m}</button>`);
-const lines = ls => ls.map(l => { const on = K().pins.includes(l[0]); return `<div class="ln ${on ? 'on' : ''} ${l[2] ? 'odd' : ''}" data-a="pin" data-v="${l[0]}"><span>${W(l[1])}</span><button class="pb" data-a="pin" data-v="${l[0]}" aria-pressed="${on}">${on ? '고정됨' : '고정'}</button></div>`; }).join('');
+const lines = ls => ls.map(l => { const on = K().pins.includes(l[0]); return `<div class="ln ${on ? 'on' : ''} ${l[2] ? 'odd' : ''}" data-a="pin" data-v="${l[0]}"><span><span class="hl">${W(l[1])}</span></span><button class="pb" data-a="pin" data-v="${l[0]}" aria-pressed="${on}">${on ? '고정됨' : '고정'}</button></div>`; }).join('');
 const back = (t, v) => `<button class="b back" data-a="open" data-v="${v}">← ${t}</button>`;
 
 /* 방: 물건이 곧 메뉴다. 위치(%)는 렌더링할 때 뽑은 값 */
@@ -805,11 +805,11 @@ const bag = (e, i) => `<button class="bag ${e.own ? 'own' : ''}" data-a="open" d
 const cards = () => [...K().pins, ...K().x].map(id => ({ id, ...clue(id) }));
 function vRoom() {
   const c = C(), k = K(), w = wide(), H = HOT[w ? 'l' : 'p'], at = n => `left:${H[n][0]}%;top:${H[n][1]}%;width:${H[n][2]}%;height:${H[n][3]}%`;
-  const spot = (n, a, v, t, e) => `<button class="hot" style="${at(n)}" data-a="${a}" data-v="${v}"><span>${t}${e ? `<em>${e}</em>` : ''}</span></button>`;
+  const spot = (n, a, v, t, e, ok) => `<button class="hot" style="${at(n)}" data-a="${a}" data-v="${v}"><span>${t}${e ? `<em class="${ok ? 'full' : ''}">${e}</em>` : ''}</span></button>`;
   const evN = c.ev.filter(e => Object.keys(e.touch).some(q => !(k.touched[e.id] || []).includes(q))).length, pN = c.papers.filter(d => !k.read.includes(d.id)).length;
   return `<div class="room ${w ? '' : 'pt'}"><div class="stage" style="background-image:url(${w ? IMG.room_l : IMG.room_p})">
     <div class="mini" style="${at('board')}" aria-hidden="true" inert><div>${board(cards(), [], k.pos, w ? 4 : 2)}</div></div>
-    ${spot('board', 'open', 'board:', '보드', k.pins.length || '')}${spot('box', 'open', 'ev:', '증거물', evN || '')}${spot('lap', 'open', 'web:', '검색')}${spot('papers', 'open', 'doc:', '서류', pN || '')}${spot('radio', 'opt', '', '설정')}${spot('phone', 'brief', '', '문 팀장')}${spot('rep', 'open', 'rep:', '감정서', `${k.sents.length}/${c.sents.length}`)}${spot('memo', 'hint', '', '혼잣말')}
+    ${spot('board', 'open', 'board:', '보드', k.pins.length || '')}${spot('box', 'open', 'ev:', '증거물', evN || '')}${spot('lap', 'open', 'web:', '검색')}${spot('papers', 'open', 'doc:', '서류', pN || '')}${spot('radio', 'opt', '', '설정')}${spot('phone', 'brief', '', '문 팀장')}${spot('rep', 'open', 'rep:', '감정서', `${k.sents.length}/${c.sents.length}`, k.sents.length === c.sents.length)}${spot('memo', 'hint', '', '혼잣말')}
     </div><p class="plate"><b>${c.title}</b><small>사건 ${c.no}, 반려 ${k.ret}/${CONFIG.maxReturns.value}</small></p></div>`;
 }
 const vBox = () => `<div class="evs">${C().ev.map(bag).join('')}</div>`;
@@ -823,7 +823,7 @@ function vEv(e) {
     <p class="lab o">${cs.length > 1 ? '조건을 바꿔 만져 보기' : '만져 보기'}</p><div class="cond">${cs.map(c => `<button class="b ${done.includes(c) ? '' : 'p'}" data-a="touch" data-v="${c}">${COND[c]}${done.includes(c) ? ' ✓' : ''}</button>`).join('')}</div></div>
     <div class="slip"><h2 style="font:700 27px var(--ser)">${e.name}</h2><p class="lab" style="margin-top:4px">눈으로 본 것</p>${lines(e.look.filter(l => !l[2] || done.length))}
     ${done.length ? `<p class="lab" style="margin-bottom:6px">손으로 본 것</p><table class="mx"><thead><tr><th>감각</th>${cs.map(c => `<th>${COND[c]}</th>`).join('')}</tr></thead><tbody>${all.map(s => `<tr><th>${W(s)}</th>${cs.map(c => `<td>${!done.includes(c) ? '?' : e.touch[c].s.includes(s) ? '●' : '없음'}</td>`).join('')}</tr>`).join('')}</tbody></table>
-    ${cs.length > 1 ? `<p class="note">${done.length < 3 ? '조건을 바꿔도 남는 것만 이 물건의 것이다.' : '한 번만 나온 감각은 내 것이다. 믿지 말 것.'}</p>` : ''}${e.split && done.length === cs.length ? vSplit(e) : ''}` : ''}</div></div>`;
+    ${cs.length > 1 ? `<p class="note">${done.length < 3 ? '조건을 바꿔도 남는 것만 이 물건의 것이다.' : '한 번만 나온 감각은 내 것이다. 그때 써진 문장까지 틀린 건 아니다.'}</p>` : ''}${e.split && done.length === cs.length ? vSplit(e) : ''}` : ''}</div></div>`;
 }
 /* 변하지 않는 감각끼리 어긋날 때: 두 사람으로 나누기 */
 function vSplit(e) {
@@ -931,7 +931,7 @@ function vWords() {
   const k = K(), q = sq(k.q), chip = w => `<button data-a="word" data-v="${w}" aria-pressed="${q.includes(sq(w))}" class="${k.miss?.includes(w) ? 'miss' : ''}">${w}</button>`;
   const seen = k.words.filter(w => k.done?.includes(w)), left = k.words.filter(w => !seen.includes(w));
   return `<div class="wds"><p><b>아직 찾아보지 않은 단어 ${left.length}</b>${k.q ? '<button data-a="clr">검색어 비우기</button>' : ''}</p><div class="chips">${left.map(chip).join('') || '<span>전부 찾아봤다. 자료에서 점선이 그어진 단어를 더 모아 보자.</span>'}</div>
-    ${left.some(w => k.miss?.includes(w)) ? '<p class="mt2">점선 테두리는 혼자서는 결과가 없던 단어다. 다른 단어와 함께 고르자.</p>' : ''}
+    ${left.some(w => k.miss?.includes(w)) ? '<p class="mt2">점선 테두리는 혼자서는 결과가 없던 단어다. 이어서 다른 단어를 누르면 두 단어로 함께 찾는다.</p>' : ''}
     ${seen.length ? `<details ${k.seenOpen ? 'open' : ''}><summary>찾아본 단어 ${seen.length}</summary><div class="chips">${seen.map(chip).join('')}</div></details>` : ''}</div>`;
 }
 function vWeb(d) {
@@ -940,7 +940,7 @@ function vWeb(d) {
   const none = /선오/.test(n) ? '검색 결과 1건. 볼 수 있는 권한이 없습니다. 마지막 열람: 2019년 10월 31일 14:30' : /호준/.test(n) ? '검색 결과가 없습니다. 이 검색어는 이미 13번 검색했습니다.' : `"${esc(q)}"에 대한 결과가 없습니다. 단어 두 개를 함께 넣거나, 떠오르는 다른 말로 바꿔 보세요.`;
   return `<div class="scr"><div class="bar"><span class="tb1">찾음</span><p><span>chatum/home</span></p></div><div class="srch"><form><input id="q" value="${esc(K().q)}" aria-label="검색어" placeholder="검색어를 입력하세요" autocomplete="off"><button class="b p">검색</button></form>
     ${vWords()}
-    ${q == null ? '<p style="color:var(--sub)">증거물과 자료에서 점선이 그어진 단어를 누르면 여기에 적힙니다. 직접 떠올린 말을 입력해도 됩니다.</p>' : r.length ? r.map(p => `<button class="res ${K().read.includes(p.id) ? 'seen' : ''}" data-a="open" data-v="web:${p.id}"><small>${p.site}</small><b>${p.title}</b>${p.snip}</button>`).join('') : `<p>${none}</p>`}</div></div>`;
+    ${q == null ? '<p style="color:var(--sub)">증거물과 자료에서 점선이 그어진 단어를 누르면 여기에 적힙니다. 여기서 단어를 누르면 바로 검색됩니다. 직접 떠올린 말을 입력해도 됩니다.</p>' : r.length ? r.map(p => `<button class="res ${K().read.includes(p.id) ? 'seen' : ''}" data-a="open" data-v="web:${p.id}"><small>${p.site}</small><b>${p.title}</b>${p.snip}</button>`).join('') : `<p>${none}</p>`}</div></div>`;
 }
 function vFocus() { const { t, id } = K().open, c = C(); return `<section id="focus">${t === 'ev' ? (id ? vEv(c.ev.find(e => e.id === id)) : vBox()) : t === 'doc' ? (id ? vDoc(c.papers.find(d => d.id === id)) : vPile()) : vWeb(c.web.find(d => d.id === id))}</section>`; }
 function cardPos(id, i, pos, n) {
@@ -983,6 +983,7 @@ function vBoard() {
     ${s.length === 1 && !s[0].startsWith('x_') ? '<button class="b" data-a="unpin">떼기</button>' : ''}<button class="b p" data-a="cmp" aria-disabled="${s.length !== 2}">실로 잇기 (${s.length}/2)</button></div><div id="pane">${board(cards(), s, K().pos)}</div>`;
 }
 const chars = (s, i0) => [...s].map((c, i) => `<span style="animation-delay:${(i0 + i) * CONFIG.typeMs.value}ms">${c === ' ' ? ' ' : c}</span>`).join('');
+const born = id => { for (const e of C().ev) { if (e.split?.gives.includes(id)) return `${e.name}, 감각을 나눈 뒤`; for (const c in e.touch) if (e.touch[c].gives.includes(id)) return e.name + ', ' + COND[c]; } return ''; };
 function vRep() {
   const c = C(), k = K(), all = k.sents.length === c.sents.length; let off = 0;
   return `<div class="pa"><h2>감정서</h2><p class="sub"><span>사건 ${c.no}</span><span>감정인 순경 김선오</span></p>
@@ -990,13 +991,13 @@ function vRep() {
     const cut = k.cut[s.id], src = k.src[s.id] && clue(k.src[s.id]), ty = typing?.includes(s.id), [a, b] = s.t.split('{}');
     const sel = b == null ? '' : `<select id="blank" aria-label="해석" ${cut ? 'disabled' : ''}>${k.interp.map(o => `<option ${o === k.blank ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
     const pt = (b || '').match(/^\S*/)[0], rest = (b || '').slice(pt.length); let tx = a + (sel ? `<span class="nb">${sel}${pt}</span>${rest}` : ''); if (ty) { tx = chars(a, off) + (sel ? `<span class="nb">${sel}${chars(pt, off + a.length)}</span>` + chars(rest, off + a.length + pt.length) : ''); off += s.t.length + 8; }
-    return `<div class="sn ${cut ? 'cut' : ''}"><p class="${ty ? 'ty' : ''}"><span class="tx" style="opacity:1;animation:none">${tx}</span></p>
+    return `<div class="sn ${cut ? 'cut' : ''} ${k.nw?.includes(s.id) ? 'nw' : ''}">${born(s.id) ? `<small class="by">${born(s.id)}</small>` : ''}<p class="${ty ? 'ty' : ''}"><span class="tx" style="opacity:1;animation:none">${tx}</span></p>
       <div class="row">${cut ? '<span style="flex:1"></span>' : `<button class="slot ${src ? 'f' : ''}" data-a="src" data-v="${s.id}">${src ? '출처: ' + src.from + '. ' + src.t : '[출처 없음] 눌러서 붙이기'}</button>`}<button class="del" data-a="cut" data-v="${s.id}">${cut ? '되살리기' : '지우기'}</button></div>
       ${c.pre?.[s.id] && c.pre[s.id] === k.src[s.id] && !cut ? '<p class="apr">2016년 결재본에 붙어 있던 출처</p>' : ''}${k.moon[s.id] ? `<p class="moon">${k.moon[s.id]}</p>` : ''}</div>`; }).join('') || '<p class="empty">아직 한 줄도 쓰지 않았다.<br>증거물을 꺼내 만져 보자.</p>'}
   <div class="acts"><button class="b" data-a="hint">혼잣말</button><button class="b p" data-a="send" aria-disabled="${!all}">${all ? '문 팀장에게 제출' : `초안 ${k.sents.length}/${c.sents.length}문장`}</button></div></div>`;
 }
 addEventListener('hashchange', () => { if (S.scene === 'title') render(); });
-let rw = innerWidth; addEventListener('resize', () => { if (S.scene === 'title' || S.scene === 'last' || S.scene === 'end') { rw = innerWidth; return; } if (!K().open) { if (rw !== innerWidth || wide() === !!$('.room.pt')) render(); fitMini(); } else threads(); rw = innerWidth; });
+let rw = innerWidth; addEventListener('resize', () => { if (S.scene === 'title' || S.scene === 'last' || S.scene === 'end') { rw = innerWidth; return; } if (!K().open) { if (rw !== innerWidth || wide() === !!$('.room.pt')) render(); fitMini(); } else if ((rw < 980) !== (innerWidth < 980)) { const i = $('#q'), f = i && document.activeElement === i; if (i) K().q = i.value; typing = null; render(); if (f) $('#q')?.focus(); } else threads(); rw = innerWidth; });
 function render() {
   music();
   document.body.classList.toggle('calm', S.calm);
@@ -1014,7 +1015,7 @@ function render() {
   const tabs = [['board', '보드'], ['ev', '증거물'], ['doc', '서류'], ['web', '검색'], ['rep', '감정서', 1]];
   app.innerHTML = `<main class="${t === 'rep' ? 'showrep' : ''}"><nav><button class="out" data-a="close">← 방</button>${tabs.map(x => `<button class="${x[2] ? 'rtab' : ''}" aria-current="${x[0] === t || x[0] === 'board' && t === 'rep' && innerWidth >= 980}" data-a="open" data-v="${x[0]}:">${x[1]}</button>`).join('')}<span>${C().title}, 반려 ${k.ret}/${CONFIG.maxReturns.value}</span></nav>
     ${t === 'board' || t === 'rep' ? `<section id="bw">${vBoard()}</section>` : vFocus()}<aside id="rep">${vRep()}</aside></main>`;
-  app.dataset.view = view; if ($('#pane')) { $('#pane').scrollTop = sc; threads(); } $('#rep').scrollTop = typing?.length ? 1e5 : sr; const f = $('#focus'); if (f && was === view) { f.style.animation = 'none'; f.scrollTop = sf; } save();
+  app.dataset.view = view; if ($('#pane')) { $('#pane').scrollTop = sc; threads(); } const rp = $('#rep'), nw = $('#rep .nw'); rp.scrollTop = nw ? Math.max(0, nw.offsetTop - 90) : sr; if (nw && rp.offsetWidth) k.nw = []; const f = $('#focus'); if (f && was === view) { f.style.animation = 'none'; f.scrollTop = sf; } save();
 }
 
 /* 창 */
@@ -1027,8 +1028,16 @@ function pickSrc(id) {
   const pr = C().pre?.[id], ids = [...new Set([...K().x, ...K().pins, ...(pr ? [pr] : [])])], s = C().sents.find(s => s.id === id);
   modal(`<h2>${s.t.replace('{}', K().blank)}</h2>${ids.length ? '<p>이 문장의 출처로 무엇을 붙일까?</p>' : '<p>고정한 자료가 없다. 증거물이나 자료의 문장을 먼저 고정하자.</p>'}<div class="opts">${ids.map(c => { const o = clue(c); return `<button class="b" data-a="setsrc" data-v="${id}|${c}">${o.from}<small>${o.t}</small></button>`; }).join('')}${K().src[id] ? `<button class="b" data-a="setsrc" data-v="${id}|">출처 떼기</button>` : ''}<button class="b" data-a="ok">닫기</button></div>`);
 }
+// 출처를 못 붙인 문장에, 두 번째 제출부터 어디를 볼지 알려 준다
+function where(s) {
+  const c = C(), kind = q => c.papers.some(d => d.lines.some(l => l[0] === q)) ? '서류' : c.web.some(d => d.lines.some(l => l[0] === q)) ? '검색한 글' : '증거물';
+  const one = s.need.find(q => !q.startsWith('x_')); if (one) return { 서류: '서류에 있을 거야.', '검색한 글': '인터넷도 뒤져 봤어?', 증거물: '증거물을 다시 봐.' }[kind(one)];
+  const x = c.pairs.find(x => s.need.includes(x.id)), a = kind(x.a[0]), b = kind(x.b[0]);
+  const n = c.sents.indexOf(s) % 3;
+  return a === b ? [`${a}끼리 안 맞는 데가 있어.`, `${a} 두 장을 나란히 놓고 봐.`, `${a} 중에 서로 딴소리하는 게 있어.`][n] : `${a}${a === '서류' ? '랑' : '이랑'} ${b}, 서로 안 맞는 데가 있어.`;
+}
 function submit() {
-  const c = C(), k = K(); k.moon = {}; let bad = 0, close = 0;
+  const c = C(), k = K(); k.moon = {}; k.sends = (k.sends || 0) + 1; let bad = 0, close = 0;
   // 이어야 할 두 장 중 한 장만 붙였을 때
   const half = (s, src) => c.pairs.some(p => s.need.includes(p.id) && [...p.a, ...p.b].includes(src)) && ['맞는 자료야. 그런데 한 장으로는 몰라. 어긋나는 걸 하나 더 찾아서 실로 이어 와.', '이것만 보면 이상할 게 없잖아. 이거랑 안 맞는 말을 한 자료가 있을 텐데.', '반은 왔어. 짝을 찾아.'][c.sents.indexOf(s) % 3];
   const nearly = (s, src) => { const m = s.near?.[src] || half(s, src); if (m) close++; return m; };
@@ -1037,7 +1046,7 @@ function submit() {
     if (s.k === 'mine' || s.k === 'occult') { if (!cut) m = src ? s.moonSrc || s.moon : s.moon + ' 출처를 못 대겠으면 지워.'; }
     else if (s.k === 'choice') { if (!cut) m = !src ? s.moon : s.need.includes(src) ? '' : nearly(s, src) || '이 자료로는 이 말이 안 나와.'; }
     else if (cut) m = c.cutMoon || '중요한 걸 왜 지웠어. 살려서 출처를 대.';
-    else if (!src) m = s.need.includes(c.pre?.[s.id]) ? c.goneMoon : '이건 어떻게 알았어?';
+    else if (!src) m = s.need.includes(c.pre?.[s.id]) ? c.goneMoon : '이건 어떻게 알았어?' + (k.sends > 1 ? ' ' + where(s) : '');
     else if (!s.need.includes(src)) m = s.bad?.[src] || nearly(s, src) || '이 자료로는 이 말이 안 나와.';
     else if (s.t.includes('{}') && k.blank !== c.interp.answer) m = `"${k.blank}"? 출처랑 안 맞잖아. 다시 생각해.`;
     if (m) { k.moon[s.id] = m; bad++; }
@@ -1076,18 +1085,19 @@ const A = {
   close() { snd('click'); K().open = null; typing = null; render(); },
   note(v) { if (!K().words.includes(v)) K().words.push(v); typing = null; snd('pen'); toast(`검색 단어로 적었다: ${v}`); render(); },
   touch(v) { const k = K(), e = C().ev.find(e => e.id === k.open.id), t = k.touched[e.id] ||= [], first = !t.length; cond = v; if (t.includes(v)) { snd('touch'); typing = null; render(); return; }
-    t.push(v); snd('touch'); const n = e.touch[v].gives.filter(s => !k.sents.includes(s)); k.sents.push(...n); typing = n; render();
+    t.push(v); snd('touch'); const n = e.touch[v].gives.filter(s => !k.sents.includes(s)); k.sents.push(...n); typing = n; k.nw = n; render();
     if (first && (e.main && e.id !== 'thim' || e.art === 'group')) flick(); if (e.id === 'thim' && first) motes();
     if (e.id === 'watch' && first) S.clock = 1; toast(!n.length ? '새로 써지는 문장은 없다. 감각을 견줘 보자.' : innerWidth < 980 ? `감정서에 ${n.length}문장이 써졌다` : '손이 먼저 감정서에 적고 있다'); },
-  pin(v) { const k = K(), i = k.pins.indexOf(v); typing = null; if (i >= 0) { k.pins.splice(i, 1); k.sel = k.sel.filter(s => s !== v); for (const s in k.src) if (k.src[s] === v) delete k.src[s]; toast('보드에서 뗐다'); }
-    else if (k.pins.length >= (C().maxPins || CONFIG.maxPins.value)) { toast('보드가 꽉 찼다. 필요 없는 자료를 먼저 떼자.'); return; } else { k.pins.push(v); toast('보드에 고정했다'); } snd('pin'); render(); },
+  pin(v) { const k = K(), i = k.pins.indexOf(v); typing = null; if (i >= 0) { k.pins.splice(i, 1); k.sel = k.sel.filter(s => s !== v); for (const s in k.src) if (k.src[s] === v && C().pre?.[s] !== v) delete k.src[s]; toast('보드에서 뗐다'); }
+    else if (k.pins.length >= (C().maxPins || CONFIG.maxPins.value)) { toast(k.x.length ? '보드가 꽉 찼다. 실로 이은 카드부터 떼자. 찾은 모순은 그대로 남는다.' : '보드가 꽉 찼다. 필요 없는 자료를 먼저 떼자.'); return; } else { k.pins.push(v); toast('보드에 고정했다'); } snd('pin'); render(); },
   unpin() { A.pin(K().sel[0]); },
   cmp() { const k = K(), [a, b] = k.sel; if (k.sel.length !== 2) { toast('두 장을 먼저 고르자.'); return; }
     const p = C().pairs.find(p => p.a.includes(a) && p.b.includes(b) || p.a.includes(b) && p.b.includes(a)); k.sel = [];
-    if (!p) { snd('bad'); toast('이 둘만으로는 어긋난다고 말하기 어렵다.'); } else if (k.x.includes(p.id)) toast('이미 찾은 모순이다.'); else { k.x.push(p.id); (k.link ||= {})[p.id] = [a, b]; fresh1 = k.x.length - 1; snd('thread'); toast('어긋난다. 모순 카드를 출처로 쓸 수 있다.'); } typing = null; render(); },
-  // 단어를 누르면 검색창에 들어가고, 다시 누르면 빠진다. 세 번째를 고르면 가장 먼저 고른 것이 빠진다
-  word(v) { const k = K(), i = $('#q'), on = k.words.filter(w => sq(i.value).includes(sq(w))), pick = (k.pick || []).filter(w => on.includes(w)); k.seenOpen = !!$('.wds details')?.open;
-    k.pick = on.includes(v) ? pick.filter(w => w !== v) : [...pick, v].slice(-2); k.q = k.pick.join(' '); typing = null; snd('key'); render(); },
+    if (!p) { snd('bad'); toast('이 둘만으로는 어긋난다고 말하기 어렵다.'); } else if (k.x.includes(p.id)) toast('이미 찾은 모순이다.'); else { k.x.push(p.id); (k.link ||= {})[p.id] = [a, b]; fresh1 = k.x.length - 1; snd('thread'); toast('어긋난다. 모순 카드를 출처로 쓸 수 있다. 이은 두 장은 떼어도 모순은 남는다.'); } typing = null; render(); },
+  // 단어를 누르면 바로 검색한다. 앞 단어로 아무것도 안 나왔을 때만 두 단어를 함께 넣고, 켜진 단어를 다시 누르면 뺀다
+  word(v) { const k = K(), on = k.words.filter(w => sq($('#q').value).includes(sq(w))), pick = (k.pick || []).filter(w => on.includes(w)); k.seenOpen = !!$('.wds details')?.open;
+    k.pick = on.includes(v) ? pick.filter(w => w !== v) : pick.length === 1 && k.miss?.includes(pick[0]) ? [pick[0], v] : [v];
+    if (!k.pick.length) { A.clr(); return; } k.q = k.pick.join(' '); search(); $('.res')?.scrollIntoView({ block: 'nearest' }); },
   clr() { const k = K(); k.q = ''; k.qd = null; k.pick = []; render(); $('#q').focus(); },
   src(v) { pickSrc(v); },
   setsrc(v) { const [s, c] = v.split('|'); if (c.startsWith('m') && /^m\d/.test(c)) { modal(`<h2>출처: 김선오</h2><p>이 자료를 붙이면 제출인 칸에 내 이름이 남는다. 2018년에 내가 무엇을 듣고 뭐라고 답했는지도.</p><div class="opts"><button class="b p" data-a="own" data-v="${v}">이름을 적는다</button><button class="b" data-a="ok">그만둔다</button></div>`); return; } A.own(v); },
@@ -1103,7 +1113,7 @@ const A = {
   divide() { const k = K(), e = C().ev.find(e => e.id === k.open.id), p = e.split, L = [...p.a[1].slice(1).map(s => [s, 'a']), ...p.b[1].slice(1).map(s => [s, 'b'])];
     if (!L.every(([s]) => k.who[s])) { toast('아직 나누지 않은 감각이 있다.'); return; } const bad = L.filter(([s, q]) => k.who[s] !== q).length;
     if (bad) { snd('bad'); toast('한 사람 안에서 아직 어긋난다. 두 사람의 직업과 걸음을 자료에서 찾아 보자.'); return; }
-    k.split = true; const n = p.gives.filter(s => !k.sents.includes(s)); k.sents.push(...n); if (!k.interp.includes(p.interp)) k.interp.push(p.interp); typing = n; snd('ok'); toast(`한 벌에 두 사람. 감정서에 쓸 수 있는 이름이 늘었다: ${p.interp}`); render(); flick(); },
+    k.split = true; const n = p.gives.filter(s => !k.sents.includes(s)); k.sents.push(...n); k.nw = n; if (!k.interp.includes(p.interp)) k.interp.push(p.interp); typing = n; snd('ok'); toast(`한 벌에 두 사람. 감정서에 쓸 수 있는 이름이 늘었다: ${p.interp}`); render(); flick(); },
   jump(v) { const o = { sound: S.sound, calm: S.calm, mv: S.mv, fv: S.fv }; S = { ...fresh(), ...o }; audio(); startCase(+v); },
   sub(v) { K().sub = +v; typing = null; snd('click'); render(); },
   final() { dlg.close(); S.scene = 'last'; S.end = null; render(); flick(); },
@@ -1114,7 +1124,12 @@ const A = {
 // 검색창이 혼자 썼다 지운다
 function ghost(w) { if (S.calm) return; let n = 0, d = 1; const id = setInterval(() => { const i = $('#q'); if (!i || i.value && d === 1 && n === 0 || document.activeElement === i) { if (i && n) i.value = K().q; clearInterval(id); return; } n += d; i.value = [...w].slice(0, Math.max(0, n)).join(''); if (n >= [...w].length + 4) { d = -1; n = [...w].length; } if (d < 0 && n <= 0) clearInterval(id); }, 210); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset.v); });
-document.addEventListener('submit', e => { e.preventDefault(); const k = K(); k.q = k.qd = $('#q').value.trim(); if (!k.q) { k.qd = null; toast('검색어를 입력하자.'); return; } const hit = find(k.q).length, used = k.words.filter(w => sq(k.q).includes(sq(w))); if (hit) k.done = [...new Set([...(k.done || []), ...used])]; else if (used.length === 1) k.miss = [...new Set([...(k.miss || []), ...used])]; snd('enter'); typing = null; render(); });
+function search() {
+  const k = K(); k.qd = k.q; const hit = find(k.q).length, used = k.words.filter(w => sq(k.q).includes(sq(w)));
+  if (hit) k.done = [...new Set([...(k.done || []), ...used])]; else if (used.length === 1) k.miss = [...new Set([...(k.miss || []), ...used])];
+  snd('enter'); typing = null; render();
+}
+document.addEventListener('submit', e => { e.preventDefault(); const k = K(); k.q = $('#q').value.trim(); if (!k.q) { k.qd = null; toast('검색어를 입력하자.'); return; } search(); });
 document.addEventListener('input', e => { if (e.target.id === 'mv' || e.target.id === 'fv') { S[e.target.id] = +e.target.value; e.target.nextElementSibling.value = e.target.value; levels(); save(); return; } if (e.target.id === 'q') K().q = e.target.value; });
 document.addEventListener('change', e => { if (e.target.id === 'fv') snd('pin'); if (e.target.id === 'blank') { K().blank = e.target.value; delete K().moon.s1; typing = null; render(); } });
 /* 보드 카드: 누르면 고르고 끌면 옮긴다 */
