@@ -2,9 +2,9 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>출처 없음</title>
 <meta name="claude:search" content="오컬트 수사 추리 게임. 사이코메트리로 답을 먼저 본 과학수사대 순경이 되어 증거물, 종이 자료, 인터넷 검색, 보드 대조로 감정서 문장마다 출처를 찾는다. 형광등 아래 감정실 책상 화면의 콜드 케이스 여섯 건. 비주얼 노벨형 탐정 게임, occult detective game.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&family=Song+Myung&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Song+Myung&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
 <style>
-:root{color-scheme:light;--ink:#14282b;--sub:#46595c;--steel:#c3cfd0;--steel2:#dbe3e3;--deep:#103a3e;--teal:#1b6a70;--pale:#e9f1f0;--paper:#fcfdfb;--line:#9fb0b1;--red:#b72d24;--hand:"Nanum Pen Script",cursive;--ser:"Gowun Batang",serif;--typ:"Nanum Gothic Coding",monospace;--news:"Song Myung","Gowun Batang",serif}
+:root{color-scheme:light;--ink:#14282b;--sub:#46595c;--steel:#c3cfd0;--steel2:#dbe3e3;--deep:#103a3e;--teal:#1b6a70;--pale:#e9f1f0;--paper:#fcfdfb;--line:#9fb0b1;--red:#b72d24;--hand:"Nanum Pen Script",cursive;--ser:"Gowun Batang",serif;--typ:"Nanum Gothic Coding",monospace;--np:"Nanum Myeongjo","Gowun Batang",serif;--news:"Song Myung","Gowun Batang",serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;overflow:clip}
 body{margin:0;background:var(--steel);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Noto Sans KR",sans-serif;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
@@ -50,15 +50,15 @@ nav .out{font-weight:700;margin-right:8px}nav span{margin-left:auto;font-size:14
 .pp small{display:block;font:13px/1.4 "IBM Plex Sans KR",sans-serif;color:#444}.pp{background:#fbfaf5}.pp>u{position:absolute;inset:78px 15px 18px;background:repeating-linear-gradient(#0000 0 9px,#7d888a 9px 10.5px,#0000 10.5px 13px);opacity:.5}
 .pp.f-tb>u{background:repeating-linear-gradient(#0000 0 15px,#59676a 15px 16px),repeating-linear-gradient(90deg,#59676a 0 1px,#0000 1px 33%)}.pp::after{content:"";position:absolute;right:16px;bottom:16px;width:28px;height:28px;border:2.5px solid var(--red);border-radius:50%;opacity:.75;background:radial-gradient(#b72d2433 40%,#0000 42%)}
 .pp.f-gam::after,.pp.f-fax::after{border-radius:2px}.pp.f-hand::after,.pp.f-memo::after,.pp.f-np::after,.pp.f-ph::after{display:none}
-.pp.f-np{background:#dcd9ce var(--pp) center/420px;background-blend-mode:multiply;font-family:var(--news)}.pp.f-np>u{inset:auto 0 0 46%;height:52%;background:#111;opacity:1}.pp img{position:absolute;right:8px;bottom:14px;width:74%;height:40%;object-fit:contain;object-position:right bottom}
+.pp.f-np{background:#e2dfd4 var(--pp) center/420px;background-blend-mode:multiply;font:800 20px/1.3 var(--np);border-top:9px solid #e2dfd4;outline:0;box-shadow:inset 0 1px #1b1b19,2px 7px 14px #1c3a3d70}.pp.f-np>u{inset:auto 15px 14px 15px;height:52%;opacity:.5;background:linear-gradient(90deg,#0000 47%,#e2dfd4 47% 53%,#0000 53%),repeating-linear-gradient(#1b1b19 0 1px,#0000 1px 6px)}.pp img{position:absolute;right:15px;bottom:14px;width:52%;height:30%;object-fit:contain;padding:6px;background:linear-gradient(160deg,#c9c7be,#85837c);filter:grayscale(1)}
 .pps::before{content:attr(data-no);position:absolute;inset:4px 2% 2px;background:linear-gradient(100deg,#cfae78,#bb9660);border-radius:3px 10px 3px 3px;box-shadow:2px 6px 12px #1c3a3d66;font:13px var(--typ);padding:2px 12px;color:#4a3415;transform:rotate(-1deg)}
 /* 가까이 보기 */
 #focus{grid-area:2/1;overflow:auto;padding:14px 18px 26px;animation:up .2s ease-out}@keyframes up{from{transform:translateY(14px)}}
 .slip{background:var(--paper);padding:18px 20px;box-shadow:4px 12px 22px #0007}.exam .lab.o{color:#eef5f4}.exam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;max-width:960px;margin:auto}
 .tray{height:min(46vh,380px);padding:10px;transition:background .5s;border-radius:6px}.tray img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(5px 14px 10px #1c3a3d80);transition:filter .5s}.tray.dark{background:#15262a}.tray.dark img{filter:brightness(.5) saturate(.7)}
 .back{margin-bottom:10px}
-.ln{display:flex;gap:10px;border-top:1px solid #0002;padding:9px 4px;min-height:44px;line-height:1.6;align-items:start;cursor:pointer}
-.ln:hover{background:#0000000d}.ln>span{flex:1}.pb{flex:none;font:500 13px "IBM Plex Sans KR",sans-serif;color:var(--teal);border:1px solid currentColor;border-radius:3px;padding:1px 10px;min-height:36px;background:none;margin:-4px 0}
+.ln{display:flex;gap:10px;border-top:1px solid #0002;padding:9px 4px;min-height:44px;line-height:1.6;align-items:start}
+.ln>span{flex:1}.pb{flex:none;font:500 13px "IBM Plex Sans KR",sans-serif;color:var(--teal);border:1px solid currentColor;border-radius:3px;padding:1px 10px;min-height:36px;background:none;margin:-4px 0;cursor:pointer}.pb:hover{background:var(--teal);color:#fff}
 .ln.on .hl{background:linear-gradient(#0000 62%,#f3d86d 0);-webkit-box-decoration-break:clone;box-decoration-break:clone}.ln.on .pb{background:var(--teal);color:#fff}.ln.odd>span{font-family:var(--ser);color:#7e1d16}
 .w{border:0;border-bottom:2px dotted var(--teal);background:#1b6a7018;padding:0 1px;font:inherit;line-height:1.3;color:inherit;cursor:pointer}.w:hover{background:#1b6a7040}em.w{font-style:normal;border-bottom:1px solid #0004;background:none;cursor:inherit}
 .cond{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.lab{font-weight:700;margin-top:14px}
@@ -70,20 +70,30 @@ nav .out{font-weight:700;margin-right:8px}nav span{margin-left:auto;font-size:14
 .doc h2{font:700 29px/1.25 var(--ser);text-align:center;letter-spacing:.22em;margin:0 -.22em 20px 0}
 .mt{width:100%;border-collapse:collapse;margin-bottom:18px}.mt th,.mt td{border:1px solid #2a3234;padding:5px 10px;text-align:left}.mt th{width:6.5em;background:#e8e6da;font-weight:700;text-align:center}
 .rd{background:#111;color:#111;user-select:none}
-.doc .ln{border:0;padding:6px 0}.doc .qq{margin-top:12px;font-weight:700}.doc .ln:hover{background:#0000000c}
-.sig{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-top:26px}.sig svg{width:52px;height:64px;transform:rotate(9deg)}.seal{border:3px solid var(--red);color:var(--red);font:700 17px/1.15 var(--ser);width:62px;height:62px;display:grid;place-items:center;text-align:center;opacity:.82;transform:rotate(-4deg);border-radius:3px}
+.doc .ln{border:0;padding:6px 0}.doc .qq{margin-top:12px;font-weight:700}
+.sig{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-top:26px}.fp{height:76px;margin:-14px 0 -14px -22px;mix-blend-mode:multiply}.seal{border:3px solid var(--red);color:var(--red);font:700 17px/1.15 var(--ser);width:62px;height:62px;display:grid;place-items:center;text-align:center;opacity:.82;transform:rotate(-4deg);border-radius:3px}
 .cp{position:absolute;right:38px;top:30px;border:3px solid var(--red);color:var(--red);font:700 19px var(--ser);padding:1px 12px;transform:rotate(8deg);opacity:.75}
-.tb{width:100%;border-collapse:collapse}.tb th,.tb td{border:1px solid #2a3234;padding:8px 9px;text-align:left}.tb thead th{background:#e8e6da;text-align:center}.tb tr[data-a]{cursor:pointer}.tb tr[data-a]:hover{background:#0000000c}.tb tr.on{background:#f8e7a4}.tb td:last-child{width:76px;text-align:center}.tb.pen td:not(:last-child){font:23px/1.1 var(--hand);color:#1d2f55}
+.tb{width:100%;border-collapse:collapse}.tb th,.tb td{border:1px solid #2a3234;padding:8px 9px;text-align:left}.tb thead th{background:#e8e6da;text-align:center}.tb tr.on{background:#f8e7a4}.tb td:last-child{width:76px;text-align:center}.tb.pen td:not(:last-child){font:23px/1.1 var(--hand);color:#1d2f55}
 .hand{background:#fdfcf6 repeating-linear-gradient(#0000 0 43px,#9fb4bb 43px 44px)}.hand .ln{font:27px/1.3 var(--hand);color:#1c2a4a;padding:12px 0}.rs .ln:last-of-type{font:14px var(--typ);color:#444;margin-top:60px}
 .fax{background:#f6f6f4;filter:contrast(1.05)}.fax .top{font-size:13px;border-bottom:1px dashed #333;margin:-26px 0 26px;display:flex;justify-content:space-between;gap:10px}
 .ph{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 24px}.ph h2,.ph .mt{grid-column:1/-1}.ph figure{margin:0;background:#fff;padding:9px 9px 26px;box-shadow:1px 4px 10px #0005;transform:rotate(-2deg);align-self:start}.ph img{display:block;width:100%}
-/* 신문과 옛 자료: 구겨진 종이, 검은 사각형, 복사본 소품 */
-.news{background:#dedbd1 var(--pp) center/900px;background-blend-mode:multiply;font-family:var(--ser);padding:34px 40px 54px;clip-path:polygon(0 1%,9% 0,24% .8%,47% .1%,70% 1%,88% 0,100% .9%,99.3% 22%,100% 48%,99.2% 71%,100% 97%,91% 98.6%,78% 97.3%,66% 99.4%,52% 98%,37% 100%,22% 98.2%,8% 99.5%,0 97.6%,.8% 66%,0 38%)}.news::before{display:none}
-.news .mast{display:flex;justify-content:space-between;align-items:end;border-bottom:4px double #111;padding-bottom:6px;font-size:14px;gap:10px}.news .mast b{font:34px/1 var(--news)}
-.news h2{font:clamp(34px,5vw,54px)/1.08 var(--news);letter-spacing:-.02em;text-align:left;margin:18px 0 16px}
-.news .g{display:grid;grid-template-columns:minmax(0,1fr) 42%;gap:20px 26px}.news .fig{position:relative;min-height:300px;margin-right:-40px}.news .fig i{position:absolute;inset:0 0 12% 24%;background:#0d0d0d}.news .fig img{position:absolute;left:0;bottom:0;width:88%;height:86%;object-fit:contain}
-.news .side{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid #111;padding-top:12px;font-size:14px;line-height:1.6}.news .side b{display:block;font:20px/1.3 var(--news)}
-.doc .w{background:none;border-color:#15191a}.doc .w:hover{background:#0002}.doc .pb{color:#15191a;background:#ffffff80}.doc .on .pb{background:#15191a;color:#fff}.news .ln.on .hl{background:linear-gradient(#0000 60%,#b9b5a6 0)}
+/* 신문: 2000년대는 가로짜기 다단, 1983년은 세로짜기 */
+.news{max-width:900px;background:#e6e3d8 var(--pp) center/900px;background-blend-mode:multiply;font:17px/1.68 var(--np);padding:26px 34px 30px;color:#1b1b19}.news::before{display:none}
+.news::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0000 49.6%,#0000001c 49.9%,#ffffff40 50.3%,#0000 51%)}
+.news .fo{display:flex;align-items:baseline;gap:14px;border-top:1px solid #1b1b19;border-bottom:1px solid #1b1b19;padding:5px 2px;font:14px/1.4 var(--np)}.news .fo b{font:700 22px/1 "IBM Plex Sans KR",sans-serif}.news .fo em{font:700 16px/1 "IBM Plex Sans KR",sans-serif}.news .fo span{margin-left:auto}
+.news .m1{text-align:center;border-bottom:3px solid #1b1b19;padding:0 0 10px}.news .m1 b{font:800 54px/1.1 var(--np);letter-spacing:.06em;margin-right:-.06em}
+.news h2{font:800 clamp(30px,4.6vw,46px)/1.2 var(--np);letter-spacing:-.045em;text-align:left;text-wrap:balance;margin:20px 0 6px}.news .dk{text-wrap:balance;font:700 19px/1.4 "IBM Plex Sans KR",sans-serif;letter-spacing:-.02em;margin:0 0 16px;color:#333}
+.news .g{display:grid;grid-template-columns:minmax(0,1fr) 37%;gap:0 24px;align-items:start}.news .tx{columns:2;column-gap:25px;column-rule:1px solid #1b1b1955}
+.news .ln{display:block;min-height:0;padding:0 0 12px;line-height:1.68;text-align:justify;word-break:break-all;text-indent:.9em;break-inside:avoid}.news .ln .pb{display:block;margin:7px 0 0 auto;text-indent:0;min-height:34px}
+.news figure{margin:0}.news .ph0{position:relative;background:linear-gradient(160deg,#c9c7be,#8f8d86 75%,#75736d);aspect-ratio:5/4;overflow:hidden}.news .ph0 img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;filter:grayscale(1) contrast(1.05) drop-shadow(0 8px 6px #0006)}.news .ph0::after{content:"";position:absolute;inset:0;background:radial-gradient(#0008 .6px,#0000 1px) 0 0/3px 3px;mix-blend-mode:multiply;opacity:.55}.news figcaption{font:13px/1.45 "IBM Plex Sans KR",sans-serif;padding-top:6px;color:#333}
+.news .side{display:grid;grid-template-columns:1fr 1fr 1.35fr;border-top:2px solid #1b1b19;margin-top:14px;padding-top:12px;font-size:15px;line-height:1.6}.news .side p{margin:0;padding:0 16px;border-right:1px solid #1b1b1955}.news .side p:first-child{padding-left:0}.news .side p b{display:block;font:700 17px/1.4 "IBM Plex Sans KR",sans-serif;margin-bottom:3px}
+.news .ad{margin-left:16px;border:2px solid #1b1b19;outline:1px solid #1b1b19;outline-offset:-6px;padding:13px 14px;text-align:center;align-self:start;font:14px/1.45 "IBM Plex Sans KR",sans-serif}.news .ad b{display:block;font:800 25px/1.2 var(--np)}
+.news.cls .bx{border:3px double #1b1b19;padding:4px 22px 14px;margin-top:18px}.news.cls h2{text-align:center;letter-spacing:.1em;border-bottom:1px solid #1b1b19;padding-bottom:10px;margin:12px 0 12px}
+.old .bn{background:#191917 radial-gradient(#fff3 .7px,#0000 1px) 0 0/4px 4px;color:#f3f0e6;font:700 clamp(32px,5.6vw,54px)/1.2 "IBM Plex Sans KR",sans-serif;letter-spacing:-.03em;text-align:center;margin:12px 0 14px;padding:12px 8px}
+.old .g{grid-template-columns:36% minmax(0,1fr);gap:0 20px}.old .v{writing-mode:vertical-rl;text-orientation:upright;height:330px;display:flex;flex-direction:column}.old .v .dk{margin:0 0 0 16px;padding:0;font:800 21px/1.45 var(--np);color:#1b1b19;word-spacing:-.4em}.old .v .dk span{display:block}.old .v .dk span{white-space:nowrap}.old .v .dk span:first-child{font-size:27px;line-height:1.35}
+.old .v .tx{columns:auto}.old .ln{word-spacing:-.35em;padding:0 0 0 9px;margin-left:9px;border-left:1px solid #1b1b1955;text-indent:1em;line-height:1.75}.old .ln:last-child{border:0}.old .ln .pb{margin:auto 5px 0 0;min-height:0;min-width:34px;padding:7px 5px;letter-spacing:.1em}.old .ln.on .hl{background:#cfc9b4}
+.old .side{grid-template-columns:auto auto 1fr;direction:rtl}.old .side>*{direction:ltr}.old .side p{writing-mode:vertical-rl;height:150px;padding:0 16px;word-break:break-all;border:0;border-left:1px solid #1b1b1955;justify-self:stretch}.old .side p b{margin:0 0 0 8px;font-size:19px}.old .side p:nth-child(2){border:0}.old .ad{writing-mode:horizontal-tb;margin:0 16px 0 0;order:3;align-self:center}
+.doc .w{background:none;border-color:#15191a}.doc .w:hover{background:#0002}.doc .pb{color:#15191a;background:#ffffff80}.doc .on .pb,.doc .pb:hover{background:#15191a;color:#fff}.news .ln.on .hl{background:linear-gradient(#0000 60%,#b9b5a6 0)}
 /* 노트북 */
 .scr{max-width:860px;margin:auto;border:14px solid #1b2325;border-bottom-width:26px;border-radius:14px 14px 6px 6px;box-shadow:0 14px 26px #1c3a3d80}
 .srch{background:var(--paper);padding:20px 24px 26px;min-height:min(66vh,560px)}.srch h2{font:700 25px/1.3 var(--ser)}.srch .sub{color:var(--teal);font-size:14px;margin-bottom:10px}
@@ -175,7 +185,7 @@ dialog::backdrop{background:#0a2225b8}
 .evs{flex-wrap:wrap;gap:14px 12px;height:auto}.evs .bag{flex:0 1 44%;height:230px}.bag i{height:15px}.bag .art{padding:8px}.evs .tag{margin:0 6px;font-size:15px}
 .pps{display:grid;grid-template-columns:1fr 1fr;gap:14px;height:auto;padding:34px 16px 20px}.pps .pp{margin:0;height:150px;width:100%;font-size:16px}
 .hot span{font-size:13px;padding:1px 6px}.hot em{font-size:13px;margin-left:3px}.plate b{font-size:19px}
-#focus{padding:10px 12px 20px}.exam{grid-template-columns:1fr;gap:8px}.tray{height:210px}.doc{padding:30px 18px 34px;font-size:15px;min-height:0}.doc h2{font-size:24px;padding-top:6px}.doc::before{left:14px}.cp{right:14px;top:10px;font-size:15px}.mt th{width:5.4em;padding:4px}.tb th,.tb td{padding:6px 4px;font-size:14px}.tb td:last-child{width:58px}.tb .pb{padding:1px 5px}.tb.pen td:not(:last-child){font-size:20px}.ph{grid-template-columns:1fr}.news{padding:24px 20px 44px}.news h2{font-size:32px;padding:0}.news .g{grid-template-columns:1fr}.news .fig{min-height:0;height:190px;order:-1;margin-right:-20px}.news .mast{font-size:13px}.news .mast b{font-size:26px}.scr{border-width:8px;border-bottom-width:16px}.srch{padding:14px}
+#focus{padding:10px 12px 20px}.exam{grid-template-columns:1fr;gap:8px}.tray{height:210px}.doc{padding:30px 18px 34px;font-size:15px;min-height:0}.doc h2{font-size:24px;padding-top:6px}.doc::before{left:14px}.cp{right:14px;top:10px;font-size:15px}.mt th{width:5.4em;padding:4px}.tb th,.tb td{padding:6px 4px;font-size:14px}.tb td:last-child{width:58px}.tb .pb{padding:1px 5px}.tb.pen td:not(:last-child){font-size:20px}.ph{grid-template-columns:1fr}.news{padding:18px 16px 24px;font-size:16px}.news h2{font-size:29px;padding:0}.news .m1 b{font-size:38px}.news .fo{font-size:13px;gap:9px}.news .g{grid-template-columns:1fr}.news figure{order:-1;margin-bottom:14px}.news .ph0{aspect-ratio:16/9}.news .tx{columns:1}.news .side{grid-template-columns:1fr 1fr;gap:14px 0}.news .side p:nth-child(2){border:0;padding-right:0}.news .ad{grid-column:1/-1;margin:0}.news.cls .bx{padding:2px 13px 10px}.old .side{grid-template-columns:1fr 1fr}.old .bn{font-size:31px;padding:9px 4px}.old .v{height:380px;justify-self:end}.old .v .dk{font-size:18px;margin-left:8px}.old .v .dk span:first-child{font-size:24px}.old .ln{line-height:1.6;margin-left:5px;padding-left:5px}.old .ln .pb{display:inline-block;margin:10px 0 0;vertical-align:middle}.scr{border-width:8px;border-bottom-width:16px}.srch{padding:14px}
 .ti{align-content:end;padding:28px 22px;background:linear-gradient(#0b161800 12%,#0b1618e8 52%,#0b1618),var(--room) top center/100% auto no-repeat #0b1618}.ti .bag{max-width:200px;order:-1;height:auto}.ti .bag .art{height:170px;padding:8px}header strong{font-size:16px}header{padding:0 10px;gap:4px 6px}.bdbar{flex-wrap:wrap;padding:6px 10px}.bdbar p{font-size:14px;line-height:1.4}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ty span,.fin>p,.fin>div{opacity:1}.mote{display:none}}
 </style>
@@ -285,7 +295,7 @@ function clue(id) {
 }
 // 자료 속 단어를 누르면 검색 단어로 적힌다. 단어 목록은 사건 데이터의 kw
 const W = t => t.replace(new RegExp([...C().kw].sort((a, b) => b.length - a.length).join('|'), 'g'), m => K().words.includes(m) ? `<em class="w">${m}</em>` : `<button class="w" data-a="note" data-v="${m}" aria-label="${m}, 검색 단어로 적기">${m}</button>`);
-const lines = ls => ls.map(l => { const on = K().pins.includes(l[0]); return `<div class="ln ${on ? 'on' : ''} ${l[2] ? 'odd' : ''}" data-a="pin" data-v="${l[0]}"><span><span class="hl">${W(l[1])}</span></span><button class="pb" data-a="pin" data-v="${l[0]}" aria-pressed="${on}">${on ? '고정됨' : '고정'}</button></div>`; }).join('');
+const lines = ls => ls.map(l => { const on = K().pins.includes(l[0]); return `<div class="ln ${on ? 'on' : ''} ${l[2] ? 'odd' : ''}"><span><span class="hl">${W(l[1])}</span></span><button class="pb" data-a="pin" data-v="${l[0]}" aria-pressed="${on}">${on ? '고정됨' : '고정'}</button></div>`; }).join('');
 const back = (t, v) => `<button class="b back" data-a="open" data-v="${v}">← ${t}</button>`;
 
 /* 방: 물건이 곧 메뉴다. 위치(%)는 렌더링할 때 뽑은 값 */
@@ -324,21 +334,26 @@ function vSplit(e) {
     ${k.split ? '' : `<button class="b p" data-a="divide" aria-disabled="${!all.every(s => fix[s] || k.who[s])}">이렇게 나눈다</button>`}</div>`;
 }
 /* 서류 양식: jo 조서, tb 표, gam 감정서, hand 손글씨, ph 사진첩, fax 팩스, np 신문 */
-const FP = `<svg viewBox="0 0 52 64" aria-hidden="true"><g fill="none" stroke="#b72d24" stroke-width="1.7" stroke-linecap="round" opacity=".85">${[3, 7, 11, 15, 19, 23].map((q, i) => `<path d="M${26 - q} ${40 + q * .75}C${24 - q} ${30 - q} ${28 + q} ${28 - q} ${26 + q} ${38 + q * .7}" stroke-dasharray="${19 + i * 5} ${1.5 + i % 3} ${8 + i * 2} 2"/>`).join('')}</g></svg>`;
+const FP = n => { const k = [...n].reduce((a, c) => a + c.charCodeAt(0), 0); return `<img class="fp" src="${IMG['fp' + k % 2]}" alt="지장" style="transform:rotate(${k % 23 - 7}deg)${k % 4 > 1 ? ' scaleX(-1)' : ''}">`; };
 const red = t => W(t).replace(/■+/g, m => `<span class="rd" aria-label="가려진 부분">${m}</span>`);
 const meta = d => d.meta.length ? `<table class="mt"><tbody>${d.meta.map(m => `<tr><th>${m[0]}</th><td>${red(m[1])}</td></tr>`).join('')}</tbody></table>` : '';
 function vDoc(d) {
   const T = `<h2>${d.title.replace(/ 사본$/, '')}</h2>`, f = {
-    jo: () => `<span class="cp">사본</span>${T}${meta(d)}${d.lines.map((l, i) => (d.q[i] ? `<p class="qq">문: ${d.q[i]}</p>` : '') + lines([l])).join('')}<div class="sig"><span>위 진술인 ${d.meta[0][1]}</span>${FP}</div>`,
+    jo: () => `<span class="cp">사본</span>${T}${meta(d)}${d.lines.map((l, i) => (d.q[i] ? `<p class="qq">문: ${d.q[i]}</p>` : '') + lines([l])).join('')}<div class="sig"><span>위 진술인 ${d.meta[0][1]}</span>${FP(d.meta[0][1])}</div>`,
     gam: () => `${T}${meta(d)}<p class="qq">감정 결과</p>${lines(d.lines)}<div class="sig"><span>위와 같이 감정함</span><span class="seal">감정<br>관인</span></div>`,
-    tb: () => `${T}${meta(d)}<table class="tb ${d.pen ? 'pen' : ''}"><thead><tr>${d.cols.map(c => `<th>${c}</th>`).join('')}<th></th></tr></thead><tbody>${d.lines.map((l, i) => { const on = K().pins.includes(l[0]); return `<tr class="${on ? 'on' : ''}" data-a="pin" data-v="${l[0]}">${d.cells[i].map(c => `<td>${W(c)}</td>`).join('')}<td><button class="pb" data-a="pin" data-v="${l[0]}" aria-pressed="${on}" aria-label="${esc(l[1])} 고정">${on ? '고정됨' : '고정'}</button></td></tr>`; }).join('')}</tbody></table>`,
+    tb: () => `${T}${meta(d)}<table class="tb ${d.pen ? 'pen' : ''}"><thead><tr>${d.cols.map(c => `<th>${c}</th>`).join('')}<th></th></tr></thead><tbody>${d.lines.map((l, i) => { const on = K().pins.includes(l[0]); return `<tr class="${on ? 'on' : ''}">${d.cells[i].map(c => `<td>${W(c)}</td>`).join('')}<td><button class="pb" data-a="pin" data-v="${l[0]}" aria-pressed="${on}" aria-label="${esc(l[1])} 고정">${on ? '고정됨' : '고정'}</button></td></tr>`; }).join('')}</tbody></table>`,
     memo: () => `${T}${lines(d.lines)}`,
     hand: () => `<span class="cp">사본</span>${T}${lines(d.lines)}`,
     fax: () => `<p class="top"><span>FAX</span><span>P. 001/001</span></p>${T}${meta(d)}${lines(d.lines)}<div class="sig"><span>정도개발용역 대표</span><span class="seal">대표<br>이사</span></div>`,
     ph: () => `${T}${meta(d)}<figure><img src="${IMG.scene}" alt="켜진 석유난로를 찍은 현장 사진"></figure><div>${lines(d.lines)}</div>`,
-    np: () => `<div class="mast"><b>${d.paper}</b><span>${d.date}</span></div><h2>${d.head}</h2><div class="g"><div>${lines(d.lines)}</div><div class="fig"><i></i><img src="${IMG['x_' + d.fig]}" alt=""></div><div class="side">${d.side.map(s => `<p><b>${s[0]}</b>${W(s[1])}</p>`).join('')}</div></div>`,
+    np: () => {
+      const fo = d.old ? `<div class="fo"><b>(${d.no})</b><em>${d.sec}</em>${d.paper}<span>${d.date}</span></div>` : d.no === 1 ? `<div class="m1"><b>${d.paper}</b></div><div class="fo">${d.date}<span>1면</span></div>` : `<div class="fo"><b>${d.no}</b><em>${d.sec}</em>${d.paper}<span>${d.date}</span></div>`;
+      const fg = `<figure><div class="ph0"><img src="${IMG['x_' + d.fig]}" alt=""></div><figcaption>${d.cap}</figcaption></figure>`, old = t => d.old ? t.replace(/"([^"]*)"/g, '「$1」').replace(/\./g, '。') : t, tx = `<div class="tx">${lines(d.lines.map(l => [l[0], old(l[1]), l[2]]))}</div>`;
+      const end = `<div class="side">${d.side.map(s => `<p><b>${s[0]}</b>${W(old(s[1]))}</p>`).join('')}<div class="ad"><b>${d.ad[0]}</b>${d.ad[1]}</div></div>`;
+      if (d.old) return `${fo}<h2 class="bn">${d.head}</h2><div class="g">${fg}<div class="v"><p class="dk">${d.deck.split('|').map(t => `<span>${t}</span>`).join('')}</p>${tx}</div></div>${end}`;
+      return `${fo}<div class="bx"><h2>${d.head}</h2><p class="dk">${d.deck}</p><div class="g">${tx}${fg}</div></div>${end}`; },
   };
-  return back('서류 무더기', 'doc:') + `<article class="doc ${{ hand: 'hand rs', memo: 'hand', fax: 'fax', ph: 'ph', np: 'news' }[d.form] || ''}">${f[d.form]()}</article>`;
+  return back('서류 무더기', 'doc:') + `<article class="doc ${{ hand: 'hand rs', memo: 'hand', fax: 'fax', ph: 'ph', np: 'news' + (d.old ? ' old' : d.sec === '알림' ? ' cls' : '') }[d.form] || ''}">${f[d.form]()}</article>`;
 }
 function find(q) { const n = q.replace(/\s/g, '').toLowerCase(); return n ? C().web.filter(p => p.keys.some(g => g.every(k => n.includes(k)))) : []; }
 /*SITES*/
@@ -395,7 +410,7 @@ function threads() {
 }
 function vBoard() {
   const ids = [...K().pins, ...K().x], s = K().sel;
-  return `<div class="bdbar"><p>${ids.length ? `어긋나는 두 장을 골라 실로 잇는다. 고정 ${K().pins.length}/${C().maxPins || CONFIG.maxPins.value}` : '비어 있다. 자료의 문장을 눌러 고정하자.'}</p>
+  return `<div class="bdbar"><p>${ids.length ? `어긋나는 두 장을 골라 실로 잇는다. 고정 ${K().pins.length}/${C().maxPins || CONFIG.maxPins.value}` : '비어 있다. 자료의 문장 옆 고정 버튼을 누르자.'}</p>
     ${s.length === 1 && !s[0].startsWith('x_') ? '<button class="b" data-a="unpin">떼기</button>' : ''}<button class="b p" data-a="cmp" aria-disabled="${s.length !== 2}">실로 잇기 (${s.length}/2)</button></div><div id="pane">${board(cards(), s, K().pos)}</div>`;
 }
 const chars = (s, i0) => [...s].map((c, i) => `<span style="animation-delay:${(i0 + i) * CONFIG.typeMs.value}ms">${c === ' ' ? ' ' : c}</span>`).join('');
@@ -438,7 +453,7 @@ function render() {
 const modal = (h, lock) => { dlg.innerHTML = `<div class="dl">${h}</div>`; dlg.dataset.lock = lock ? 1 : ''; if (!dlg.open) dlg.showModal(); dlg.firstChild.scrollTop = 0; };
 dlg.addEventListener('cancel', e => { if (dlg.dataset.lock) e.preventDefault(); });
 dlg.addEventListener('click', e => { if (e.target === dlg && !dlg.dataset.lock) dlg.close(); });
-const brief = () => modal(`<h2>${C().title}</h2>${C().brief.map(p => `<p class="q">${p}</p>`).join('')}<p style="text-align:right;color:var(--sub)">미제사건팀 문 팀장</p>${S.ci ? '' : '<p>증거물을 <b>만지면</b> 초안이 써집니다. 자료의 문장을 눌러 보드에 <b>고정</b>하고, 감정서의 문장마다 <b>출처</b>로 붙이세요. 점선이 그어진 단어는 노트북에서 쓸 <b>검색 단어</b>로 적힙니다. 방 안의 물건을 눌러 보세요. 출처를 댈 수 없는 문장은 <b>지우세요</b>.</p>'}${C().rule ? `<p>${C().rule}</p>` : ''}<button class="b p" data-a="tear">봉투를 연다</button>`, true);
+const brief = () => modal(`<h2>${C().title}</h2>${C().brief.map(p => `<p class="q">${p}</p>`).join('')}<p style="text-align:right;color:var(--sub)">미제사건팀 문 팀장</p>${S.ci ? '' : '<p>증거물을 <b>만지면</b> 초안이 써집니다. 자료의 문장 옆 <b>고정</b> 버튼을 누르면 보드에 붙습니다. 붙인 자료를 감정서의 문장마다 <b>출처</b>로 대세요. 점선이 그어진 단어는 노트북에서 쓸 <b>검색 단어</b>로 적힙니다. 방 안의 물건을 눌러 보세요. 출처를 댈 수 없는 문장은 <b>지우세요</b>.</p>'}${C().rule ? `<p>${C().rule}</p>` : ''}<button class="b p" data-a="tear">봉투를 연다</button>`, true);
 function startCase(i, old) { S.scene = 'case'; S.ci = i; S.c = freshCase(i, old); cond = 'bare'; typing = null; render(); brief(); }
 function pickSrc(id) {
   const pr = C().pre?.[id], ids = [...new Set([...K().x, ...K().pins, ...(pr ? [pr] : [])])], s = C().sents.find(s => s.id === id);
