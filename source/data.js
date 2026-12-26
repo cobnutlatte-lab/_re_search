@@ -454,6 +454,7 @@ const CREDITS = [
   ['감정실, 달빛잡화점', `${oga('background-drones-vol-2', 'Background Drones Vol 2')} (apartment, streets), Tsorthan Grove, ${CC4}`],
   ['보드와 검색', `${oga('unsolved-investigation', 'Unsolved Investigation')}, isaiah658, CC0`],
   ['낙원빌라', `${oga('insistent-background-loop', 'Insistent')}, yd, CC0`],
-  ['두 엔딩', `<a href="https://ppeak.itch.io/ambiences-free" target="_blank" rel="noopener">Ominous Ambiences</a> (kind reminiscence, the darkness weeps), Music by Preston Peak`],
+  ['이름을 적는 엔딩', `${oga('remembrance-loop', 'Remembrance Loop')}, beardalaxy, CC0`],
+  ['지우는 엔딩', `${oga('long-winter', 'Long Winter')}, Indieteur, CC0`],
   ['골무 사진', 'U.S. National Park Service, 퍼블릭 도메인'],
 ];

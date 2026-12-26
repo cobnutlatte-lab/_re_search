@@ -30,6 +30,9 @@ nav .out{font-weight:700;margin-right:8px}nav span{margin-left:auto;font-size:14
 .hot{position:absolute;border:0;background:none;padding:0;border-radius:12px;transition:background .2s;z-index:1}
 .hot:hover,.hot:focus-visible{background:radial-gradient(closest-side,#d9fff838,#d9fff800)}
 .hot span{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%) rotate(-1deg);background:#f4f1e4;color:#14282b;border-radius:1px;padding:2px 9px;font:700 15px/1.45 var(--ser);white-space:nowrap;box-shadow:1px 3px 6px #000a;transition:transform .15s}.hot:hover span{transform:translateX(-50%) rotate(-1deg) translateY(-4px);background:#fff}
+/* 두 번 반려된 뒤에는 혼잣말이 옅게 빛난다 */
+.b.glow,.hot.glow span{box-shadow:0 0 0 2px #e9c46a,0 0 14px 3px #e9c46a99;animation:gl 2.4s ease-in-out infinite}@keyframes gl{50%{box-shadow:0 0 0 2px #e9c46a,0 0 4px 0 #e9c46a55}}.calm .glow,.calm .glow span{animation:none}
+.hn{list-style:none;margin:0;padding:0}.hn li{margin:0 0 12px}.hn .ht{display:block;font:15px/1.55 "IBM Plex Sans KR",sans-serif;background:var(--pale);border-left:3px solid var(--teal);padding:7px 11px;margin:7px 0;color:var(--ink)}
 .hot em{font-style:normal;color:var(--red);margin-left:5px;font-size:14px}.hot em.full{color:var(--teal)!important}
 .hot[data-v="board:"] span{left:14%;bottom:3%}.hot[data-a=hint] span{bottom:auto;top:42%}.pt .hot[data-a=opt] span{bottom:-20px}.pt .hot[data-v="ev:"] span{bottom:auto;top:32%;left:44%}.pt .hot[data-a=hint] span{top:62%}
 .mini{position:absolute;overflow:hidden}.mini>div{transform-origin:0 0;position:relative;padding-top:18px}.mini #board{height:100%!important}.mini .pin{cursor:inherit}
@@ -199,7 +202,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'
 const KEY = 'no-source-v1', app = $('#app'), dlg = $('#dlg');
 const COND = { bare: '맨손', glove: '장갑', dark: '불 끄고' };
 const fresh = () => ({ v: 1, scene: 'title', ci: 0, sound: true, mv: 70, fv: 70, calm: false, excuses: [], choice: null, c: null, end: null, n: 6 });
-const freshCase = (i, old) => ({ tab: 'board', open: null, touched: old?.touched || {}, pins: old?.pins || [], pos: old?.pos || {}, x: old?.x || [], sel: [], words: old?.words || [...CASES[i].startw], read: old?.read || [], q: '', qd: null, interp: old?.interp || [...CASES[i].interp.start], blank: CASES[i].interp.start[0], sents: old?.sents || Object.keys(CASES[i].pre || {}), src: { ...CASES[i].pre }, who: old?.who || {}, split: old?.split || false, done: old?.done || [], miss: old?.miss || [], link: old?.link || {}, sends: old?.sends || 0, cut: {}, moon: {}, ret: 0, ghost: old?.ghost || false });
+const freshCase = (i, old) => ({ tab: 'board', open: null, touched: old?.touched || {}, pins: old?.pins || [], pos: old?.pos || {}, x: old?.x || [], sel: [], words: old?.words || [...CASES[i].startw], read: old?.read || [], q: '', qd: null, interp: old?.interp || [...CASES[i].interp.start], blank: CASES[i].interp.start[0], sents: old?.sents || Object.keys(CASES[i].pre || {}), src: { ...CASES[i].pre }, who: old?.who || {}, split: old?.split || false, done: old?.done || [], miss: old?.miss || [], hl: old?.hl || {}, link: old?.link || {}, sends: old?.sends || 0, cut: {}, moon: {}, ret: 0, ghost: old?.ghost || false });
 let S = fresh(), typing = null, cond = 'bare';
 const C = () => CASES[S.ci], K = () => S.c;
 const save = () => { if (S.scene === 'title') return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
@@ -223,8 +226,8 @@ function audio() {
 function levels() { if (!ac) return; const t = ac.currentTime; fx.gain.setTargetAtTime(S.sound ? vol('fv') : 0, t, .05); mus.gain.setTargetAtTime(S.sound ? .5 * vol('mv') : 0, t, .05); }
 
 /* 배경음악. 파일 앞뒤에 0.5초씩 이어지는 소리가 더 들어 있어서 가운데(.25초 지점부터 len초)만 돌리면 이음매가 없다 */
-const TRACK = { room: 153.59952, alley: 153.59952, think: 48, villa: 117.08159, yes: 57.39501, no: 107.09741 };
-const LEAD = { villa: 20, no: 9 }; // 앞이 아주 작은 곡은 소리가 올라온 데서 시작한다
+const TRACK = { room: 153.59952, alley: 153.59952, think: 48, villa: 117.08159, yes: 18.71528, no: 112.98186 };
+const LEAD = { villa: 20, no: 8 }; // 앞이 아주 작은 곡은 소리가 올라온 데서 시작한다
 const deck = {}; let now = null, mt;
 const wantTrack = () => S.scene === 'last' ? null : S.scene === 'end' ? S.end : S.scene !== 'case' ? 'room' : C().final ? 'villa' : ['board', 'web', 'rep'].includes(K()?.open?.t) ? 'think' : C().track || 'room';
 function music() { if (!ac || !S.sound) return; clearTimeout(mt); const w = wantTrack(); if (w === now) return; mt = setTimeout(() => cue(wantTrack()), now && S.scene === 'case' ? 1500 : 60); }
@@ -306,7 +309,7 @@ const bag = (e, i) => `<button class="bag ${e.own ? 'own' : ''}" data-a="open" d
 const cards = () => [...K().pins, ...K().x].map(id => ({ id, ...clue(id) }));
 function vRoom() {
   const c = C(), k = K(), w = wide(), H = HOT[w ? 'l' : 'p'], at = n => `left:${H[n][0]}%;top:${H[n][1]}%;width:${H[n][2]}%;height:${H[n][3]}%`;
-  const spot = (n, a, v, t, e, ok) => `<button class="hot" style="${at(n)}" data-a="${a}" data-v="${v}"><span>${t}${e ? `<em class="${ok ? 'full' : ''}">${e}</em>` : ''}</span></button>`;
+  const spot = (n, a, v, t, e, ok) => `<button class="hot ${n === 'memo' ? glow() : ''}" style="${at(n)}" data-a="${a}" data-v="${v}"><span>${t}${e ? `<em class="${ok ? 'full' : ''}">${e}</em>` : ''}</span></button>`;
   const evN = c.ev.filter(e => Object.keys(e.touch).some(q => !(k.touched[e.id] || []).includes(q))).length, pN = c.papers.filter(d => !k.read.includes(d.id)).length;
   return `<div class="room ${w ? '' : 'pt'}"><div class="stage" style="background-image:url(${w ? IMG.room_l : IMG.room_p})">
     <div class="mini" style="${at('board')}" aria-hidden="true" inert><div>${board(cards(), [], k.pos, w ? 4 : 2)}</div></div>
@@ -425,7 +428,7 @@ function vRep() {
     return `<div class="sn ${cut ? 'cut' : ''} ${k.nw?.includes(s.id) ? 'nw' : ''}">${born(s.id) ? `<small class="by">${born(s.id)}</small>` : ''}<p class="${ty ? 'ty' : ''}"><span class="tx" style="opacity:1;animation:none">${tx}</span></p>
       <div class="row">${cut ? '<span style="flex:1"></span>' : `<button class="slot ${src ? 'f' : ''}" data-a="src" data-v="${s.id}">${src ? '출처: ' + src.from + '. ' + src.t : '[출처 없음] 눌러서 붙이기'}</button>`}<button class="del" data-a="cut" data-v="${s.id}">${cut ? '되살리기' : '지우기'}</button></div>
       ${c.pre?.[s.id] && c.pre[s.id] === k.src[s.id] && !cut ? '<p class="apr">2016년 결재본에 붙어 있던 출처</p>' : ''}${k.moon[s.id] ? `<p class="moon">${k.moon[s.id]}</p>` : ''}</div>`; }).join('') || '<p class="empty">아직 한 줄도 쓰지 않았다.<br>증거물을 꺼내 만져 보자.</p>'}
-  <div class="acts"><button class="b" data-a="hint">혼잣말</button><button class="b p" data-a="send" aria-disabled="${!all}">${all ? '문 팀장에게 제출' : `초안 ${k.sents.length}/${c.sents.length}문장`}</button></div></div>`;
+  <div class="acts"><button class="b ${glow()}" data-a="hint">혼잣말</button><button class="b p" data-a="send" aria-disabled="${!all}">${all ? '문 팀장에게 제출' : `초안 ${k.sents.length}/${c.sents.length}문장`}</button></div></div>`;
 }
 addEventListener('hashchange', () => { if (S.scene === 'title') render(); });
 let rw = innerWidth; addEventListener('resize', () => { if (S.scene === 'title' || S.scene === 'last' || S.scene === 'end') { rw = innerWidth; return; } if (!K().open) { if (rw !== innerWidth || wide() === !!$('.room.pt')) render(); fitMini(); } else if ((rw < 980) !== (innerWidth < 980)) { const i = $('#q'), f = i && document.activeElement === i; if (i) K().q = i.value; typing = null; render(); if (f) $('#q')?.focus(); } else threads(); rw = innerWidth; });
@@ -453,12 +456,33 @@ function render() {
 const modal = (h, lock) => { dlg.innerHTML = `<div class="dl">${h}</div>`; dlg.dataset.lock = lock ? 1 : ''; if (!dlg.open) dlg.showModal(); dlg.firstChild.scrollTop = 0; };
 dlg.addEventListener('cancel', e => { if (dlg.dataset.lock) e.preventDefault(); });
 dlg.addEventListener('click', e => { if (e.target === dlg && !dlg.dataset.lock) dlg.close(); });
-const brief = () => modal(`<h2>${C().title}</h2>${C().brief.map(p => `<p class="q">${p}</p>`).join('')}<p style="text-align:right;color:var(--sub)">미제사건팀 문 팀장</p>${S.ci ? '' : '<p>증거물을 <b>만지면</b> 초안이 써집니다. 자료의 문장 옆 <b>고정</b> 버튼을 누르면 보드에 붙습니다. 붙인 자료를 감정서의 문장마다 <b>출처</b>로 대세요. 점선이 그어진 단어는 노트북에서 쓸 <b>검색 단어</b>로 적힙니다. 방 안의 물건을 눌러 보세요. 출처를 댈 수 없는 문장은 <b>지우세요</b>.</p>'}${C().rule ? `<p>${C().rule}</p>` : ''}<button class="b p" data-a="tear">봉투를 연다</button>`, true);
+const brief = () => modal(`<h2>${C().title}</h2>${C().brief.map(p => `<p class="q">${p}</p>`).join('')}<p style="text-align:right;color:var(--sub)">미제사건팀 문 팀장</p>${S.ci ? '' : '<p>증거물을 <b>만지면</b> 초안이 써집니다. 자료의 문장 옆 <b>고정</b> 버튼을 누르면 보드에 붙습니다. 붙인 자료를 감정서의 문장마다 <b>출처</b>로 대세요. 점선이 그어진 단어는 노트북에서 쓸 <b>검색 단어</b>로 적힙니다. 방 안의 물건을 눌러 보세요. 출처를 댈 수 없는 문장은 <b>지우세요</b>. 막히면 <b>혼잣말</b>에서 문장을 골라 힌트를 볼 수 있습니다.</p>'}${C().rule ? `<p>${C().rule}</p>` : ''}<button class="b p" data-a="tear">봉투를 연다</button>`, true);
 function startCase(i, old) { S.scene = 'case'; S.ci = i; S.c = freshCase(i, old); cond = 'bare'; typing = null; render(); brief(); }
 function pickSrc(id) {
   const pr = C().pre?.[id], ids = [...new Set([...K().x, ...K().pins, ...(pr ? [pr] : [])])], s = C().sents.find(s => s.id === id);
   modal(`<h2>${s.t.replace('{}', K().blank)}</h2>${ids.length ? '<p>이 문장의 출처로 무엇을 붙일까?</p>' : '<p>고정한 자료가 없다. 증거물이나 자료의 문장을 먼저 고정하자.</p>'}<div class="opts">${ids.map(c => { const o = clue(c); return `<button class="b" data-a="setsrc" data-v="${id}|${c}">${o.from}<small>${o.t}</small></button>`; }).join('')}${K().src[id] ? `<button class="b" data-a="setsrc" data-v="${id}|">출처 떼기</button>` : ''}<button class="b" data-a="ok">닫기</button></div>`);
 }
+// 혼잣말의 세 단계. 출처와 짝 데이터에서 만들어서 사건을 고쳐도 어긋나지 않는다
+function hints(s) {
+  const c = C(), k = K(), one = [s.hintPre && k.src[s.id] === c.pre?.[s.id] ? s.hintPre : s.hint];
+  if (s.k === 'mine') return [...one, '맨손일 때만 써진 문장이다. 조건을 바꾸면 사라졌다. 이건 내 느낌이다.', '붙일 출처가 없다. 이 문장은 지우자.'];
+  if (s.k === 'occult') return [...one, '출처를 댈 수 있어도 팀장님은 이 말을 받아 주지 않는다.', '본 적 없는 것으로 하자. 이 문장은 지우자.'];
+  const page = id => c.web.find(d => d.lines.some(l => l[0] === id)), find = id => { const d = page(id); if (!d || k.read.includes(d.id)) return ''; const g = d.keys.find(g => g.every(q => k.words.some(w => sq(w).includes(sq(q))))) || d.keys[0]; return ` 노트북에서 찾아야 한다. 검색 단어: ${g.join(', ')}.`; };
+  const nm = id => `‘${clue(id).from}’`, qt = id => `<span class="ht">${clue(id).t}</span>`;
+  const ids = s.need.filter(q => !q.startsWith('x_')), id = ids.find(q => k.pins.includes(q)) || ids[0];
+  let two, three;
+  if (s.need.includes(c.pre?.[s.id])) { two = '결재본에 붙어 있던 출처를 원본 서류와 하나씩 맞춰 보자.'; three = `결재본에 붙어 있던 이 출처가 맞다. 그대로 두면 된다. 뗐다면 다시 붙이자.${qt(c.pre[s.id])}`; }
+  else if (id) { two = `${nm(id)}. 거기 적힌 걸 다시 읽자.${find(id)}`; three = `${nm(id)}에 있는 이 문장을 고정해서 출처로 붙이자.${qt(id)}`; }
+  else { const p = c.pairs.find(p => p.id === s.need[0]), has = l => l.find(q => k.pins.includes(q)) || l[0], a = has(p.a), b = has(p.b), same = nm(a) === nm(b);
+    two = (same ? `${nm(a)}. 그 안에서 서로 안 맞는 두 줄을 찾자.` : `${nm(a)}, 그리고 ${nm(b)}. 둘을 나란히 놓고 보자.`) + find(a) + find(b);
+    three = `이 두 문장을 고정하고, 보드에서 실로 잇자. 그 모순이 출처다.${qt(a)}${qt(b)}`; }
+  if (s.k === 'choice') three += '이름을 남기기 싫으면 지워도 된다.';
+  if (s.t.includes('{}')) { const w = c.interp.answer, d = [...c.papers, ...c.web].find(d => d.interp === w); three += k.interp.includes(w) ? ` 빈칸은 ‘${w}’.` : d ? ` 빈칸에 넣을 말이 나오는 자료: ‘${d.site ? d.site + ', ' + d.title : d.title}’.${d.site ? ` 검색 단어: ${d.keys[0].join(', ')}.` : ''}` : ''; }
+  return [...one, two, three];
+}
+// 창 뒤의 화면만 새로 그린다(빛나는 표시 끄기)
+const render2 = () => { document.querySelectorAll('.glow').forEach(e => e.classList.remove('glow')); save(); };
+const glow = () => K().ret >= 2 && K().hs !== K().sends ? 'glow' : '';
 // 출처를 못 붙인 문장에, 두 번째 제출부터 어디를 볼지 알려 준다
 function where(s) {
   const c = C(), kind = q => c.papers.some(d => d.lines.some(l => l[0] === q)) ? '서류' : c.web.some(d => d.lines.some(l => l[0] === q)) ? '검색한 글' : '증거물';
@@ -541,9 +565,16 @@ const A = {
   setsrc(v) { const [s, c] = v.split('|'); if (c.startsWith('m') && /^m\d/.test(c)) { modal(`<h2>출처: 김선오</h2><p>이 자료를 붙이면 제출인 칸에 내 이름이 남는다. 2018년에 내가 무엇을 듣고 뭐라고 답했는지도.</p><div class="opts"><button class="b p" data-a="own" data-v="${v}">이름을 적는다</button><button class="b" data-a="ok">그만둔다</button></div>`); return; } A.own(v); },
   own(v) { const [s, c] = v.split('|'), k = K(); if (c) k.src[s] = c; else delete k.src[s]; delete k.moon[s]; dlg.close(); typing = null; snd('pen'); render(); },
   cut(v) { const k = K(); k.cut[v] = !k.cut[v]; delete k.moon[v]; typing = null; snd('cut'); render(); if (k.cut[v] && C().sents.find(s => s.id === v).k === 'occult') toast('본 적 없는 것으로 한다.'); },
-  hint() { const k = K(), s = C().sents.find(s => k.sents.includes(s.id) && (k.moon[s.id] || (s.k === 'mine' || s.k === 'occult' ? !k.cut[s.id] : s.k === 'choice' ? !k.cut[s.id] && !k.src[s.id] : !k.src[s.id] || !s.need.includes(k.src[s.id]) || s.t.includes('{}') && k.blank !== C().interp.answer)));
-    const w = C().ev.find(e => Object.keys(e.touch).some(c => !(k.touched[e.id] || []).includes(c)));
-    modal(`<p class="q">${s ? (s.hintPre && k.src[s.id] === C().pre[s.id] ? s.hintPre : s.hint) : C().ev.some(e => e.split && e.split.gives.some(g => !k.sents.includes(g)) && k.touched[e.id]?.length === 3) ? '코트에 남은 감각이 서로 안 맞는다. 둘이 입은 걸까.' : w ? `${w.name}. 아직 다 만져 보지 않았다.` : '이 정도면 물어봐도 대답할 수 있다.'}</p><button class="b p" data-a="ok">닫기</button>`); },
+  // 혼잣말: 문장을 골라 방향, 장소, 거의 답 순서로 듣는다. 이미 맞힌 문장도 똑같이 보여서 채점에는 쓸 수 없다
+  hint(v) { const k = K(), c = C(); k.hs = k.sends || 0;
+    const w = c.ev.find(e => Object.keys(e.touch).some(q => !(k.touched[e.id] || []).includes(q))), sp = c.ev.some(e => e.split && !k.split && k.touched[e.id]?.length === 3);
+    const top = sp ? '코트에 남은 감각이 서로 안 맞는다. 둘이 입은 걸까.' : w ? `${w.name}. 아직 다 만져 보지 않았다.` : '';
+    const ls = c.sents.filter(s => k.sents.includes(s.id)), lv = k.hl ||= {}, s = v && ls.find(s => s.id === v);
+    if (!s) { modal(`<h2>혼잣말</h2>${top ? `<p class="q">${top}</p>` : ''}${ls.length ? `<p>어느 문장에서 막혔지?</p><div class="opts">${ls.map(s => `<button class="b" data-a="hint" data-v="${s.id}">${s.t.replace('{}', '( )')}${k.moon[s.id] ? '<small>문 팀장의 메모가 붙어 있다</small>' : ''}</button>`).join('')}</div>` : ''}<div class="opts"><button class="b p" data-a="ok">닫기</button></div>`); render2(); return; }
+    const n = lv[s.id] ||= 1, H = hints(s);
+    modal(`<h2>${s.t.replace('{}', '( )')}</h2><ol class="hn">${H.slice(0, n).map(t => `<li class="q">${t}</li>`).join('')}</ol><div class="opts">${n < 3 ? `<button class="b" data-a="${n === 2 ? 'hask' : 'hmore'}" data-v="${s.id}">${n === 2 ? '거의 답까지 듣기' : '어디를 볼지 더 생각하기'}</button>` : ''}<button class="b" data-a="hint">다른 문장 고르기</button><button class="b p" data-a="ok">닫기</button></div>`); render2(); },
+  hmore(v) { const l = K().hl; l[v] = Math.min(3, (l[v] || 1) + 1); snd('pen'); A.hint(v); },
+  hask(v) { modal(`<h2>거의 답까지 들을까?</h2><p>붙이거나 이을 문장을 그대로 짚어 준다. 들어도 벌은 없다.</p><div class="opts"><button class="b" data-a="hmore" data-v="${v}">듣는다</button><button class="b p" data-a="hint" data-v="${v}">조금 더 생각해 본다</button></div>`); },
   send() { if (K().sents.length < C().sents.length) { toast(C().ev.some(e => e.split) && !K().split ? '아직 써지지 않은 문장이 있다. 증거물을 모두 만지고, 코트의 감각을 두 사람으로 나눠 보자.' : '아직 써지지 않은 문장이 있다. 증거물을 조건별로 모두 만져 보자.'); return; } typing = null; submit(); },
   odd: askOdd,
   excuse(v) { S.excuses.push([C().odd.q, C().odd.opts[v]]); startCase(S.ci + 1); },
