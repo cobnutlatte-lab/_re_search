@@ -51,6 +51,7 @@ nav .out{font-weight:700;margin-right:8px}nav span{margin-left:auto;font-size:14
 .pp.f-tb>u{background:repeating-linear-gradient(#0000 0 15px,#59676a 15px 16px),repeating-linear-gradient(90deg,#59676a 0 1px,#0000 1px 33%)}.pp::after{content:"";position:absolute;right:16px;bottom:16px;width:28px;height:28px;border:2.5px solid var(--red);border-radius:50%;opacity:.75;background:radial-gradient(#b72d2433 40%,#0000 42%)}
 .pp.f-gam::after,.pp.f-fax::after{border-radius:2px}.pp.f-hand::after,.pp.f-memo::after,.pp.f-np::after,.pp.f-ph::after{display:none}
 .pp.f-np{background:#e2dfd4 var(--pp) center/420px;background-blend-mode:multiply;font:800 20px/1.3 var(--np);border-top:9px solid #e2dfd4;outline:0;box-shadow:inset 0 1px #1b1b19,2px 7px 14px #1c3a3d70}.pp.f-np>u{inset:auto 15px 14px 15px;height:52%;opacity:.5;background:linear-gradient(90deg,#0000 47%,#e2dfd4 47% 53%,#0000 53%),repeating-linear-gradient(#1b1b19 0 1px,#0000 1px 6px)}.pp img{position:absolute;right:15px;bottom:14px;width:52%;height:30%;object-fit:contain;padding:6px;background:linear-gradient(160deg,#c9c7be,#85837c);filter:grayscale(1)}
+.pps{padding-left:44px;padding-right:44px}.many .pp{font-size:16px;padding-right:30px}
 .pps::before{content:attr(data-no);position:absolute;inset:4px 2% 2px;background:linear-gradient(100deg,#cfae78,#bb9660);border-radius:3px 10px 3px 3px;box-shadow:2px 6px 12px #1c3a3d66;font:13px var(--typ);padding:2px 12px;color:#4a3415;transform:rotate(-1deg)}
 /* 가까이 보기 */
 #focus{grid-area:2/1;overflow:auto;padding:14px 18px 26px;animation:up .2s ease-out}@keyframes up{from{transform:translateY(14px)}}
@@ -201,8 +202,8 @@ const fresh = () => ({ v: 1, scene: 'title', ci: 0, sound: true, mv: 70, fv: 70,
 const freshCase = (i, old) => ({ tab: 'board', open: null, touched: old?.touched || {}, pins: old?.pins || [], pos: old?.pos || {}, x: old?.x || [], sel: [], words: old?.words || [...CASES[i].startw], read: old?.read || [], q: '', qd: null, interp: old?.interp || [...CASES[i].interp.start], blank: CASES[i].interp.start[0], sents: old?.sents || Object.keys(CASES[i].pre || {}), src: { ...CASES[i].pre }, who: old?.who || {}, split: old?.split || false, done: old?.done || [], miss: old?.miss || [], link: old?.link || {}, sends: old?.sends || 0, cut: {}, moon: {}, ret: 0, ghost: old?.ghost || false });
 let S = fresh(), typing = null, cond = 'bare';
 const C = () => CASES[S.ci], K = () => S.c;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
-const load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); return d?.v === 1 && d.scene !== 'title' ? d : null; } catch { return null; } };
+const save = () => { if (S.scene === 'title') return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); return d?.v === 1 && d.scene && d.scene !== 'title' ? d : null; } catch { return null; } };
 
 /* 소리 */
 // 모든 소리는 효과음 버스(fx)나 음악 버스(mus)를 거친다. 크기는 설정의 두 막대
@@ -313,7 +314,7 @@ function vRoom() {
     </div><p class="plate"><b>${c.title}</b><small>사건 ${c.no}, 반려 ${k.ret}/${CONFIG.maxReturns.value}</small></p></div>`;
 }
 const vBox = () => `<div class="evs">${C().ev.map(bag).join('')}</div>`;
-const vPile = () => `<div class="pps" data-no="사건 ${C().no}">${C().papers.map(d => `<button class="pp f-${d.form}" data-a="open" data-v="doc:${d.id}">${d.title}<small>${K().read.includes(d.id) ? '읽음' : ''}</small><u></u>${d.fig ? `<img src="${IMG['x_' + d.fig]}" alt="">` : ''}</button>`).join('')}</div>`;
+const vPile = () => `<div class="pps ${C().papers.length > 5 ? 'many' : ''}" data-no="사건 ${C().no}">${C().papers.map(d => `<button class="pp f-${d.form}" data-a="open" data-v="doc:${d.id}">${d.title}<small>${K().read.includes(d.id) ? '읽음' : ''}</small><u></u>${d.fig ? `<img src="${IMG['x_' + d.fig]}" alt="">` : ''}</button>`).join('')}</div>`;
 function fitMini() { const m = $('.mini'); if (m) { const L = wide() ? 1000 : 430, z = m.clientWidth / L; m.firstChild.style.cssText = `width:${L}px;height:${m.clientHeight / z}px;transform:scale(${z})`; threads(); } }
 
 /* 가까이 보기 */
@@ -466,6 +467,7 @@ function where(s) {
   const n = c.sents.indexOf(s) % 3;
   return a === b ? [`${a}끼리 안 맞는 데가 있어.`, `${a} 두 장을 나란히 놓고 봐.`, `${a} 중에 서로 딴소리하는 게 있어.`][n] : `${a}${a === '서류' ? '랑' : '이랑'} ${b}, 서로 안 맞는 데가 있어.`;
 }
+const reseal = () => modal(`<div class="stamp">반려</div><h2>사건이 다시 미제로 돌아갔다</h2><p>세 번 반려됐다. 문 팀장이 봉투를 다시 봉인한다. 고정한 자료와 이어 둔 실은 그대로 두고 감정서만 처음부터 다시 쓴다.</p><button class="b p" data-a="retry">다시 신청한다</button>`, true);
 function submit() {
   const c = C(), k = K(); k.moon = {}; k.sends = (k.sends || 0) + 1; let bad = 0, close = 0;
   // 이어야 할 두 장 중 한 장만 붙였을 때
@@ -484,9 +486,11 @@ function submit() {
   if (!bad && c.final) { snd('stamp'); modal(`<div class="stamp">접수</div>${LAST.before.map(p => `<p>${p}</p>`).join('')}<button class="b p" data-a="final">마지막 장을 편다</button>`, true); save(); return; }
   if (!bad) { snd('stamp'); if (c.choice) S.choice = !k.cut.s4;
     modal(`<div class="stamp">종결</div><h2>${c.title}</h2><p>${c.close}</p>${c.choice ? `<p>${S.choice ? c.closeYes : c.closeNo}</p>` : ''}<p class="q">${c.moon}</p><button class="b p" data-a="odd">다음</button>`, true); save(); return; }
-  const better = k.last != null && bad < k.last, soft = close === bad || better; k.last = bad; if (!soft) k.ret++; snd('bad'); k.open = { t: 'rep', id: '' };
-  if (!soft && k.ret >= CONFIG.maxReturns.value) { render(); modal(`<div class="stamp">반려</div><h2>사건이 다시 미제로 돌아갔다</h2><p>세 번 반려됐다. 문 팀장이 봉투를 다시 봉인한다. 고정한 자료와 이어 둔 실은 그대로 두고 감정서만 처음부터 다시 쓴다.</p><button class="b p" data-a="retry">다시 신청한다</button>`, true); return; }
-  render(); modal(`<div class="stamp">${soft ? '보완' : '반려'}</div><p class="q">${soft ? (close === bad ? '방향은 맞아.' : '지난번보다 낫네.') + ' 이번 건 반려로 치지 않을게.' : bad === 1 ? '한 군데만 더 봐.' : `${bad}군데 다시 봐. 옆에 적어 놨다.`}</p><p>감정서에 문 팀장의 메모가 남았다. 남은 기회 ${CONFIG.maxReturns.value - k.ret}번.</p><button class="b p" data-a="ok">감정서로 돌아가기</button>`);
+  // 보완은 사건마다 두 번까지. 틀린 문장이 줄었으면 늘 봐주고, 고치지 않고 다시 낸 감정서는 반려한다
+  const sig = JSON.stringify([c.sents.map(s => [k.src[s.id] || '', !!k.cut[s.id]]), k.blank]), same = sig === k.sig, better = k.last != null && bad < k.last, nearby = close === bad && (k.soft || 0) < 2, soft = !same && (better || nearby);
+  if (soft && !better) k.soft = (k.soft || 0) + 1; k.sig = sig; k.last = bad; if (!soft) k.ret++; snd('bad'); k.open = { t: 'rep', id: '' };
+  if (!soft && k.ret >= CONFIG.maxReturns.value) { render(); reseal(); return; }
+  render(); modal(`<div class="stamp">${soft ? '보완' : '반려'}</div><p class="q">${soft ? (close === bad ? '방향은 맞아.' : '지난번보다 낫네.') + ' 이번 건 반려로 치지 않을게.' : same ? '아까 그거잖아. 고친 데가 없어.' : bad === 1 ? '한 군데만 더 봐.' : `${bad}군데 다시 봐. 옆에 적어 놨다.`}</p><p>감정서에 문 팀장의 메모가 남았다. 남은 기회 ${CONFIG.maxReturns.value - k.ret}번.</p><button class="b p" data-a="ok">감정서로 돌아가기</button>`);
 }
 const askOdd = () => modal(`<h2>${C().odd.q}</h2><p>지운 문장이 하나 남았다. 기타 소견란에 뭐라고 적을까?</p><div class="opts">${C().odd.opts.map((o, i) => `<button class="b" data-a="excuse" data-v="${i}">${o}</button>`).join('')}</div>`, true);
 const ENDK = 'no-source-endings', ends = () => { try { return JSON.parse(localStorage.getItem(ENDK)) || []; } catch { return []; } };
@@ -499,16 +503,20 @@ function vLast() {
 
 /* 행동 */
 const A = {
-  new() { const o = { sound: S.sound, calm: S.calm, mv: S.mv, fv: S.fv }; S = { ...fresh(), ...o }; audio(); startCase(0); },
-  cont() { S = load() || fresh(); fix(); audio(); render(); },
+  new() { if (load()) { modal('<h2>처음부터 할까?</h2><p>지금까지 저장된 진행이 지워진다. 본 엔딩 기록은 남는다.</p><div class="opts"><button class="b" data-a="begin">지우고 처음부터</button><button class="b p" data-a="ok">그만두기</button></div>'); return; } A.begin(); },
+  begin() { dlg.close(); const o = { sound: S.sound, calm: S.calm, mv: S.mv, fv: S.fv }; S = { ...fresh(), ...o }; audio(); startCase(0); },
+  // 저장이 깨졌으면 제목에 멈춰 있지 않고 알려 준다
+  cont() { try { S = load() || fresh(); if (S.scene === 'case' && !(CASES[S.ci] && S.c)) throw 0; fix(); audio(); render(); if (S.scene === 'case' && K().ret >= CONFIG.maxReturns.value) reseal(); }
+    catch { S = fresh(); render(); modal('<h2>저장된 진행을 읽지 못했다</h2><p>저장 데이터가 깨져 있어서 이어할 수 없다. 처음부터 다시 시작해야 한다.</p><div class="opts"><button class="b p" data-a="begin">처음부터</button><button class="b" data-a="ok">닫기</button></div>'); } },
+  quit() { save(); dlg.close(); S.scene = 'title'; render(); },
   ok() { dlg.close(); }, home() { dlg.close(); S.scene = 'title'; try { localStorage.removeItem(KEY); } catch {} render(); },
   retry() { startCase(S.ci, K()); },
-  opt() { modal(`<h2>설정</h2><div class="opts"><button class="b" data-a="sound">소리: ${S.sound ? '켜짐' : '꺼짐'}</button>${[['mv', '배경음악'], ['fv', '효과음']].map(x => `<label class="vl"><span>${x[1]}</span><input type="range" min="0" max="100" step="5" id="${x[0]}" value="${S[x[0]] ?? 70}" ${S.sound ? '' : 'disabled'}><output>${S[x[0]] ?? 70}</output></label>`).join('')}<button class="b" data-a="calm">깜빡임과 움직임: ${S.calm ? '줄임' : '보통'}</button>${S.scene === 'case' ? '<button class="b" data-a="brief">문 팀장의 쪽지 다시 보기</button>' : ''}<button class="b" data-a="cred">음악과 사진 출처</button><button class="b p" data-a="ok">닫기</button></div>`); },
+  opt() { modal(`<h2>설정</h2><div class="opts"><button class="b" data-a="sound">소리: ${S.sound ? '켜짐' : '꺼짐'}</button>${[['mv', '배경음악'], ['fv', '효과음']].map(x => `<label class="vl"><span>${x[1]}</span><input type="range" min="0" max="100" step="5" id="${x[0]}" value="${S[x[0]] ?? 70}" ${S.sound ? '' : 'disabled'}><output>${S[x[0]] ?? 70}</output></label>`).join('')}<button class="b" data-a="calm">깜빡임과 움직임: ${S.calm ? '줄임' : '보통'}</button>${S.scene === 'case' ? '<button class="b" data-a="brief">문 팀장의 쪽지 다시 보기</button><button class="b" data-a="quit">저장하고 제목으로</button>' : ''}<button class="b" data-a="cred">음악과 사진 출처</button><button class="b p" data-a="ok">닫기</button></div>`); },
   cred() { modal(`<h2>음악과 사진 출처</h2><dl class="cr">${CREDITS.map(c => `<dt>${c[0]}</dt><dd>${c[1]}</dd>`).join('')}</dl><p>음악은 이 게임에 맞게 음량과 음색을 고치고 끊김 없이 이어지도록 잘라 썼습니다. 효과음은 이 게임 안에서 만든 소리입니다.</p><button class="b p" data-a="ok">닫기</button>`); },
   sound() { S.sound = !S.sound; if (S.sound) audio(); else levels(); save(); A.opt(); },
   calm() { S.calm = !S.calm; document.body.classList.toggle('calm', S.calm); save(); A.opt(); }, brief,
   tab(v) { A.open(v + ':'); },
-  open(v) { const [t, id] = v.split(':'), k = K(); k.open = { t, id }; k.sub = 0; cond = 'bare'; typing = null; snd(t === 'ev' ? 'bag' : t === 'web' ? 'click' : 'paper');
+  open(v) { const [t, id] = v.split(':'), k = K(); k.open = { t, id }; k.sub = t === 'web' && SITES[id]?.at || 0; cond = 'bare'; typing = null; snd(t === 'ev' ? 'bag' : t === 'web' ? 'click' : 'paper');
     const d = id && [...C().papers, ...C().web].find(d => d.id === id); if (d) { if (!k.read.includes(id)) k.read.push(id); if (d.interp && !k.interp.includes(d.interp)) { k.interp.push(d.interp); toast(`감정서에 쓸 수 있는 말이 늘었다: ${d.interp}`); } }
     render(); if (v === 'web:' && C().ghost && !k.ghost) { k.ghost = true; ghost(C().ghost); } },
   tear() { snd('tear'); dlg.close(); },
@@ -517,8 +525,8 @@ const A = {
   touch(v) { const k = K(), e = C().ev.find(e => e.id === k.open.id), t = k.touched[e.id] ||= [], first = !t.length; cond = v; if (t.includes(v)) { snd('touch'); typing = null; render(); return; }
     t.push(v); snd('touch'); const n = e.touch[v].gives.filter(s => !k.sents.includes(s)); k.sents.push(...n); typing = n; k.nw = n; render();
     if (first && (e.main && e.id !== 'thim' || e.art === 'group')) flick(); if (e.id === 'thim' && first) motes();
-    if (e.id === 'watch' && first) S.clock = 1; toast(!n.length ? '새로 써지는 문장은 없다. 감각을 견줘 보자.' : innerWidth < 980 ? `감정서에 ${n.length}문장이 써졌다` : '손이 먼저 감정서에 적고 있다'); },
-  pin(v) { const k = K(), i = k.pins.indexOf(v); typing = null; if (i >= 0) { k.pins.splice(i, 1); k.sel = k.sel.filter(s => s !== v); for (const s in k.src) if (k.src[s] === v && C().pre?.[s] !== v) delete k.src[s]; toast('보드에서 뗐다'); }
+    if (e.id === 'watch' && first) S.clock = 1; if (e.split && t.length === Object.keys(e.touch).length && !k.split) { $('.two')?.scrollIntoView({ block: 'nearest' }); toast('감각이 서로 안 맞는다. 누구의 감각인지 두 사람으로 나눠 보자.'); return; } toast(!n.length ? '새로 써지는 문장은 없다. 감각을 견줘 보자.' : innerWidth < 980 ? `감정서에 ${n.length}문장이 써졌다` : '손이 먼저 감정서에 적고 있다'); },
+  pin(v) { const k = K(), i = k.pins.indexOf(v); typing = null; if (i >= 0) { k.pins.splice(i, 1); k.sel = k.sel.filter(s => s !== v); let n = 0; for (const s in k.src) if (k.src[s] === v && C().pre?.[s] !== v) { delete k.src[s]; n++; } toast(n ? `보드에서 뗐다. 감정서에서 이 자료를 붙인 문장 ${n}개도 출처가 비었다.` : '보드에서 뗐다'); }
     else if (k.pins.length >= (C().maxPins || CONFIG.maxPins.value)) { toast(k.x.length ? '보드가 꽉 찼다. 실로 이은 카드부터 떼자. 찾은 모순은 그대로 남는다.' : '보드가 꽉 찼다. 필요 없는 자료를 먼저 떼자.'); return; } else { k.pins.push(v); toast('보드에 고정했다'); } snd('pin'); render(); },
   unpin() { A.pin(K().sel[0]); },
   cmp() { const k = K(), [a, b] = k.sel; if (k.sel.length !== 2) { toast('두 장을 먼저 고르자.'); return; }
@@ -572,7 +580,7 @@ document.addEventListener('pointerup', drop); document.addEventListener('pointer
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.open && S.scene === 'case' && K()?.open) { K().open.id ? A.open(K().open.t + ':') : A.close(); return; } const c = e.target.closest?.('[data-card]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(c.dataset.card); } });
 
 // 이전 버전의 저장도 열리게
-function fix() { if (S.scene === 'final') { S.scene = 'case'; S.ci = 3; S.c = freshCase(3); } delete S.fin; if (S.n !== 6) { if (S.ci >= 2) S.ci += 2; S.n = 6; } const k = S.c; if (k) { k.who ||= {}; } if (k) { if (typeof k.open === 'string') k.open = null;  for (const w of C().startw) if (!k.words.includes(w)) k.words.push(w); } }
+function fix() { if (S.scene === 'case' && S.n === 6) S.c = Object.assign(freshCase(S.ci), S.c); if (S.scene === 'final') { S.scene = 'case'; S.ci = 3; S.c = freshCase(3); } delete S.fin; if (S.n !== 6) { if (S.ci >= 2) S.ci += 2; S.n = 6; } const k = S.c; if (k) { k.who ||= {}; } if (k) { if (typeof k.open === 'string') k.open = null;  for (const w of C().startw) if (!k.words.includes(w)) k.words.push(w); } }
 const start = d => { if (d?.v === 1) S = d; fix(); render(); };
 const h = window.claude?.hot; h?.snapshot?.(() => S); h?.ready ? h.ready(start) : start(h?.data);
 }

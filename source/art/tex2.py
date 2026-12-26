@@ -57,17 +57,12 @@ st=Image.new('L',im.size,0);q=ImageDraw.Draw(st)
 for k in range(40):a=R.uniform(0,6.3);r=R.uniform(0,110);x,y=600+r*math.cos(a)*1.3,640+r*math.sin(a);z=R.uniform(25,70);q.ellipse([x-z,y-z,x+z,y+z],fill=230)
 st=st.filter(ImageFilter.GaussianBlur(9));im.paste(Image.new('RGB',im.size,'#5e2f20'),(0,0),st);grain(im,8,6).save('tex/cloth.png')
 # phone
-im=Image.new('RGB',(560,1120),'#cfdde0');d=ImageDraw.Draw(im);d.rectangle([0,0,560,90],fill='#2d5458');d.text((40,46),'도윤석',font=sans(36),fill='white',anchor='lm')
+im=Image.new('RGB',(1120,2240),'#cfdde0');d=ImageDraw.Draw(im);d.rectangle([0,0,1120,230],fill='#2d5458');d.text((70,118),'도윤석',font=sans(104),fill='white',anchor='lm')
 def bub(y,ls,me=0):
-  h=30+len(ls)*44;w=max(d.textlength(s,font=sans(30)) for s in ls)+40;x=530-w if me else 30;d.rounded_rectangle([x,y,x+w,y+h],18,fill='#ffe37a' if me else 'white')
-  for i,s in enumerate(ls):d.text((x+20,y+18+i*44),s,font=sans(30),fill='#222')
-  return y+h+22
-y=bub(130,['선오야 나 어떡하지']);y=bub(y,['연통에 장갑 넣었어','겁만 주려고 했는데','아저씨가 안 나와']);bub(y+20,['괜찮아'],1)
-x,y=560,300
-for a in(2.5,2.9,2.2,3.3):
-  p=[(430,360)]
-  for k in range(9):u,v=p[-1];a+=R.uniform(-.4,.4);p.append((u+60*math.cos(a),v+60*math.sin(a)))
-  d.line(p,fill='#f7fbfb',width=3)
+  F=sans(100);h=70+len(ls)*138;w=max(d.textlength(s,font=F) for s in ls)+90;x=1070-w if me else 50;d.rounded_rectangle([x,y,x+w,y+h],44,fill='#ffe37a' if me else 'white')
+  for i,s in enumerate(ls):d.text((x+45,y+46+i*138),s,font=F,fill='#161616')
+  return y+h+48
+y=bub(310,['선오야 나','어떡하지']);y=bub(y,['연통에','장갑 넣었어','겁만 주려고','했는데 아저씨가','안 나와']);bub(y+10,['괜찮아'],1)
 im.save('tex/phone.png')
 # laptop screen
 im=Image.new('RGB',(1280,800),'#f4f8f7');d=ImageDraw.Draw(im);d.rectangle([0,0,1280,64],fill='#103a3e');d.text((640,290),'찾음',font=sans(150),fill='#1b6a70',anchor='mm');d.rounded_rectangle([240,420,1040,520],50,outline='#1b6a70',width=8,fill='white');d.line([290,445,290,495],fill='#222',width=6);im.save('tex/scr.png')

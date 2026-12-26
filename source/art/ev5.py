@@ -57,9 +57,17 @@ def ash():
   F=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(len(P)-1) for i in range(n)];o=obj('a',V,F[::-1],g,smooth=True);m=o.modifiers.new('b','BEVEL');m.width=.03;m.segments=3;m.limit_method='ANGLE'
   light((-3,-3,5),420,1.4);light((4,-1,2),260,.4,3);light((0,4,3),240,3,.6);cam(s,(0,-4.6,4.4),(0,0,.25),52,900,760);go(s,'ash')
 def key():
-  s=reset();wl(.45);E=empty((0,0,-28));br=M('#a9823f',1,.3);T=empty((0,0,12));tg=M('',0,.35,'tag.png')
-  tor(.42,.1,(0,0,.1),(0,0,0),br,E);cyl(.085,2.1,(1.45,0,.1),(0,H,0),br,E,v=40);cyl(.13,.09,(.62,0,.1),(0,H,0),br,E,v=40);cyl(.12,.07,(.82,0,.1),(0,H,0),br,E,v=40)
-  for x,l in((2.1,.42),(2.36,.55)):box((.13,l,.09),(x,-l/2,.1),br,E,bev=.015)
+  # 요즘 여관 열쇠: 납작한 핀 열쇠와 아크릴 꼬리표
+  s=reset();wl(.5);E=empty((0,0,-24));ni=M('#c3c6c4',1,.27);dk=M('#8b8f8e',1,.4);T=empty((0,0,12));tg=M('',0,.35,'tag.png')
+  P=[]
+  for i in range(49):
+    a=math.radians(28+i*304/48);P.append((.62*math.cos(a)*1.02,.58*math.sin(a)))
+  P+=[(.62,-.24),(1.05,-.24),(1.13,-.13),(1.25,-.13),(1.34,-.02),(1.45,-.12),(1.56,-.12),(1.66,-.0),(1.78,-.14),(1.9,-.14),(2.0,-.03),(2.11,-.11),(2.22,-.11),(2.34,-.0),(2.56,.13),(2.46,.24),(.62,.24)]
+  n=len(P);V=[(x,y,.02) for x,y in P]+[(x,y,.12) for x,y in P];F=[tuple(range(n))[::-1],tuple(range(n,2*n))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]
+  o=obj('k',V,F,ni,par=E);c=bpy.data.objects.new('c',None)
+  bpy.ops.mesh.primitive_cylinder_add(radius=.15,depth=1,location=(-.36,0,.07),vertices=64);h=bpy.context.object;h.parent=E;h.hide_render=True;m=o.modifiers.new('h','BOOLEAN');m.object=h;m.operation='DIFFERENCE'
+  q=o.modifiers.new('b','BEVEL');q.width=.018;q.segments=3;q.limit_method='ANGLE'
+  box((1.72,.05,.012),(1.5,.08,.122),dk,E);box((1.55,.03,.012),(1.45,.17,.122),dk,E);rbox(.52,.34,.012,.1,dk,E,.118).location=(.16,0,0)
   tor(.36,.03,(-.62,.05,.13),(0,0,0),M('#b9c0c2',1,.2),E)
   T.location=(-1.75,-.05,0);rbox(2.2,1.14,.1,.2,M('#8f2a20',0,.3),T);quad([(-.95,-.49,.106),(.95,-.49,.106),(.95,.49,.106),(-.95,.49,.106)],tg,T)
   lights();cam(s,(0,-3.4,9.6),(-.35,-.1,0),50,960,680);go(s,'key')

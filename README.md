@@ -32,7 +32,7 @@ GitHub Pages나 다른 웹 서버에서 `index.html`을 엽니다. 배경음악�
 | 쓴 곳 | 자료 | 만든 이 | 이용 조건 |
 |---|---|---|---|
 | 감정실, 달빛잡화점 | [Background Drones Vol 2](https://opengameart.org/content/background-drones-vol-2) (apartment, streets) | Tsorthan Grove | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| 두 엔딩 | [Ominous Ambiences](https://ppeak.itch.io/ambiences-free) (kind reminiscence, the darkness weeps) | PPEAK (Preston Peak) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| 두 엔딩 | [Ominous Ambiences](https://ppeak.itch.io/ambiences-free) (kind reminiscence, the darkness weeps) | Music by Preston Peak | [제작자 페이지의 이용 조건](https://ppeak.itch.io/ambiences-free). 음악 파일만 따로 재배포할 수 없음 |
 | 보드와 검색 | [Unsolved Investigation](https://opengameart.org/content/unsolved-investigation) | isaiah658 | CC0 |
 | 낙원빌라 | [Insistent](https://opengameart.org/content/insistent-background-loop) | yd | CC0 |
 | 골무 사진 | U.S. National Park Service | | 퍼블릭 도메인 |
